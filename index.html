@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحاسبة مع أخوك العقرب | منصة المراجعة النهائية لمحاسبة التكاليف</title>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royalBlack: '#0a0a0f',
+            midnightNavy: '#0f172a',
+            goldMetallic: '#D4AF37',
+            goldBright: '#F3E5AB',
+            pearlWhite: '#F8FAFC',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-black: #0a0a0f;
+      --bg-navy: #0f172a;
+      --gold: #D4AF37;
+      --gold-bright: #F3E5AB;
+      --pearl: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(15, 23, 42, 0.95) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 70%);
+      color: var(--pearl);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Royal Cards */
+    .royal-glass {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(10, 10, 15, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.75), 0 0 25px rgba(212, 175, 55, 0.06);
+    }
+
+    .royal-glass-hover {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .royal-glass-hover:hover:not(:disabled) {
+      border-color: rgba(212, 175, 55, 0.7);
+      box-shadow: 0 10px 30px -5px rgba(212, 175, 55, 0.18), 0 0 18px rgba(212, 175, 55, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Gold Gradient Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8219 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Royal Button */
+    .btn-royal {
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #0a0a0f;
+      font-weight: 800;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-royal:hover {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 100%);
+      box-shadow: 0 6px 28px rgba(212, 175, 55, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-royal:active {
+      transform: translateY(0);
+    }
+
+    /* Shake Animation for Wrong Answer */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-10px); }
+      30% { transform: translateX(10px); }
+      45% { transform: translateX(-8px); }
+      60% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: rgba(239, 68, 68, 0.85) !important;
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.3) !important;
+    }
+
+    /* Slide Fade Entrance */
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card-in {
+      animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle Floating Glow on Scorpion Emblem */
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45)); }
+      50% { transform: translateY(-3px); filter: drop-shadow(0 0 16px rgba(243, 229, 171, 0.75)); }
+    }
+
+    .scorpion-glow {
+      animation: floatPulse 3.5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.65);
+    }
+
+    /* Print Styling for Luxury Certificate */
+    @media print {
+      body {
+        background: #0a0a0f !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #hud-bar, #no-print-actions, #missed-review-section, footer {
+        display: none !important;
+      }
+      #certificate-card {
+        box-shadow: none !important;
+        border: 3px solid #D4AF37 !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- High-FPS Golden Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Top Sticky HUD Bar -->
+  <header id="hud-bar" class="sticky top-0 z-40 royal-glass border-b border-amber-500/25">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <button onclick="goHome()" class="flex items-center gap-2.5 text-right group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500/20 to-slate-900 border border-amber-400/50 overflow-hidden flex items-center justify-center scorpion-glow">
+            <img
+              src="5796459739695747670.jpg"
+              alt="أخوك العقرب"
+              class="w-full h-full object-cover object-top"
+              onerror="this.onerror=null;this.src='https://placehold.co/88x88/0f172a/D4AF37?text=🦂';"
+            />
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-gold-gradient leading-tight">
+              المحاسبة مع أخوك العقرب
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400 font-tajawal">
+              المراجعة النهائية الشاملة — مبادئ محاسبة التكاليف
+            </p>
+          </div>
+        </button>
+
+        <!-- Mode Switcher Pills (Desktop & Mobile Friendly) -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-amber-500/20 order-3 lg:order-2 w-full lg:w-auto justify-center">
+          <button onclick="switchMode('summary')" id="nav-summary" class="mode-pill px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-amber-300 border border-amber-500/30 hover:bg-amber-500/15">
+            مراجعة ليلة الامتحان 🦂
+          </button>
+          <button onclick="switchMode('mcq')" id="nav-mcq" class="mode-pill px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-amber-300">
+            اختيار من متعدد (30)
+          </button>
+          <button onclick="switchMode('tf')" id="nav-tf" class="mode-pill px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-amber-300">
+            صح أم خطأ (20)
+          </button>
+          <button onclick="switchMode('all')" id="nav-all" class="mode-pill px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-amber-300">
+            الفاينل الشامل (50)
+          </button>
+          <button onclick="switchMode('review')" id="nav-review" class="mode-pill px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-amber-300">
+            بنك الأسئلة المحلول
+          </button>
+        </div>
+
+        <!-- HUD Counters: Score, Streak, Progress -->
+        <div id="hud-stats" class="flex items-center gap-2 sm:gap-3 order-2 lg:order-3">
+          <!-- Score -->
+          <div class="flex items-center gap-1.5 bg-slate-900/90 border border-amber-500/30 px-2.5 sm:px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-slate-400 hidden sm:inline">النقاط:</span>
+            <span id="hud-score" class="text-sm sm:text-base font-black text-amber-300">0</span>
+            <span class="text-xs text-amber-400">★</span>
+          </div>
+
+          <!-- Streak -->
+          <div class="flex items-center gap-1 bg-slate-900/90 border border-amber-500/30 px-2.5 sm:px-3 py-1.5 rounded-xl" title="سلسلة الإجابات الصحيحة المتتالية">
+            <span id="hud-streak" class="text-sm sm:text-base font-black text-orange-400">0</span>
+            <span class="text-sm">🔥</span>
+          </div>
+
+          <!-- Progress Counter -->
+          <div id="hud-progress-pill" class="hidden items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 px-2.5 sm:px-3 py-1.5 rounded-xl">
+            <span id="hud-progress-text" class="text-xs sm:text-sm font-extrabold text-amber-200">1 / 50</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sleek Golden Progress Bar -->
+      <div id="hud-progress-bar-wrap" class="w-full h-1.5 bg-slate-900 rounded-full mt-2.5 overflow-hidden hidden">
+        <div id="hud-progress-bar" class="h-full bg-gradient-to-l from-amber-200 via-amber-400 to-amber-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== 1. WELCOME / START SCREEN ==================== -->
+    <section id="welcome-screen" class="animate-card-in">
+      <div class="royal-glass rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+        <!-- Decorative Corner Accents -->
+        <div class="absolute top-0 right-0 w-24 h-24 border-t-2 border-r-2 border-amber-400/40 rounded-tr-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 border-b-2 border-l-2 border-amber-400/40 rounded-bl-3xl pointer-events-none"></div>
+
+        <!-- Hero Portrait Emblem (Same Size as Scorpion Box) -->
+        <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-b from-amber-500/20 to-slate-950 border border-amber-400/50 overflow-hidden flex items-center justify-center mb-5 scorpion-glow">
+          <img
+            src="5796459739695747669.jpg"
+            alt="أخوك العقرب"
+            class="w-full h-full object-cover object-top"
+            onerror="this.onerror=null;this.src='https://placehold.co/224x224/0f172a/D4AF37?text=🦂';"
+          />
+        </div>
+
+        <span class="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-3">
+          بنك الأسئلة الذهبي وتريكات الفاينل 🦂
+        </span>
+
+        <h2 class="text-2xl sm:text-4xl font-black text-gold-gradient mb-3">
+          أهلاً بيك في معسكر المحاسبة مع أخوك العقرب
+        </h2>
+
+        <!-- Optional Student Name Input for Certificate -->
+        <div class="max-w-md mx-auto mb-6">
+          <input
+            type="text"
+            id="student-name-input"
+            placeholder="اكتب اسمك هنا عشان يطلع في الشهادة الذهبية (اختياري)..."
+            class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 border border-amber-500/40 text-pearlWhite placeholder-slate-500 text-center text-sm sm:text-base font-bold focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all"
+          />
+        </div>
+
+        <!-- 4 Exam Modes Grid + Featured Pre-Exam Summary Card -->
+        <div class="max-w-3xl mx-auto mb-4">
+          <button onclick="startExam('summary')" class="w-full royal-glass royal-glass-hover p-5 sm:p-6 rounded-2xl flex items-center justify-between gap-4 group text-right border-2 border-amber-400/70 bg-gradient-to-l from-amber-500/20 via-amber-500/10 to-slate-950/95 shadow-lg shadow-amber-500/10">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 text-slate-950 flex items-center justify-center text-3xl font-black shrink-0 group-hover:scale-110 transition-transform shadow-md shadow-amber-500/30">
+                🦂
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h3 class="text-lg sm:text-xl font-black text-gold-gradient">مراجعة ليلة الامتحان 🦂 (ملخص الزتونة)</h3>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black">اقرأه قبل الحل</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-200 font-tajawal leading-relaxed">
+                  ملخص رايق ومنظم لكل القوانين، جداول المقارنة، وتريكات الامتحان في 5 كبسولات ذهبية تخليك تحل أي مسألة وإنت مغمض!
+                </p>
+              </div>
+            </div>
+            <span class="hidden sm:flex w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 items-center justify-center text-amber-300 font-black group-hover:-translate-x-1 transition-transform shrink-0">
+              ←
+            </span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-right max-w-3xl mx-auto">
+          <!-- Mode 1: MCQ -->
+          <button onclick="startExam('mcq')" class="royal-glass royal-glass-hover p-5 rounded-2xl flex items-start gap-4 group text-right">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+              🎯
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-200">وضع الاختيار من متعدد</h3>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold">30 سؤال</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 font-tajawal">
+                مسائل وأسئلة نظرية على كل أبواب المنهج بأسلوب امتحانات البابل شيت.
+              </p>
+            </div>
+          </button>
+
+          <!-- Mode 2: True/False -->
+          <button onclick="startExam('tf')" class="royal-glass royal-glass-hover p-5 rounded-2xl flex items-start gap-4 group text-right">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+              ⚖️
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-200">وضع الصح والخطأ</h3>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold">20 سؤال</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 font-tajawal">
+                عبارات دقيقة بتكشف تريكات الألفاظ في مفاهيم ونظريات التكاليف.
+              </p>
+            </div>
+          </button>
+
+          <!-- Mode 3: Full Final Exam -->
+          <button onclick="startExam('all')" class="royal-glass royal-glass-hover p-5 rounded-2xl flex items-start gap-4 group text-right border-amber-400/50 bg-gradient-to-br from-amber-500/10 to-slate-950/90">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center text-2xl font-black shrink-0 group-hover:scale-110 transition-transform shadow-lg shadow-amber-500/20">
+              👑
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-gold-gradient">وضع الفاينل الشامل</h3>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-black">50 سؤال كامل</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 font-tajawal">
+                المحاكاة الكاملة لامتحان آخر العام + استخراج الشهادة الذهبية المعتمدة.
+              </p>
+            </div>
+          </button>
+
+          <!-- Mode 4: Quick Review -->
+          <button onclick="startExam('review')" class="royal-glass royal-glass-hover p-5 rounded-2xl flex items-start gap-4 group text-right">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+              📖
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-200">وضع المراجعة السريعة</h3>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold">بالحل والشرح</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 font-tajawal">
+                تصفح الـ 50 سؤال بإجاباتهم النموذجية وتعليلات العقرب قبل الامتحان.
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Scoring Rules Strip -->
+        <div class="mt-8 pt-5 border-t border-amber-500/15 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="text-emerald-400 font-bold">+10 نقاط</span> للإجابة الصحيحة</span>
+          <span class="flex items-center gap-1.5"><span class="text-orange-400 font-bold">+2 بونص</span> لكل سلسلة إجابات 🔥</span>
+          <span class="flex items-center gap-1.5"><span class="text-rose-400 font-bold">-2 نقطة</span> عند الخطأ (الحد الأدنى 0)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ / EXAM ARENA ==================== -->
+    <section id="quiz-screen" class="hidden">
+      <!-- Question Card -->
+      <div id="question-card" class="royal-glass rounded-3xl p-5 sm:p-8 transition-all duration-300">
+        <!-- Top Meta Row: Chapter Tag + Question Type + Question Number -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-amber-500/15">
+          <div class="flex items-center gap-2">
+            <span id="q-chapter-badge" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+              الفصل الأول: مفاهيم التكاليف
+            </span>
+            <span id="q-type-badge" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
+              اختيار من متعدد
+            </span>
+          </div>
+          <span id="q-number-label" class="text-xs sm:text-sm font-extrabold text-amber-200/80">
+            سؤال رقم 1 من 50
+          </span>
+        </div>
+
+        <!-- Question Text -->
+        <h3 id="question-text" class="text-lg sm:text-2xl font-extrabold text-pearlWhite leading-relaxed mb-6">
+          نص السؤال يظهر هنا...
+        </h3>
+
+        <!-- Options List -->
+        <div id="options-container" class="space-y-3.5">
+          <!-- Options injected dynamically -->
+        </div>
+
+        <!-- Motivational Feedback Banner from Al-Aqrab -->
+        <div id="feedback-banner" class="hidden mt-6 p-4 rounded-2xl border flex items-center gap-3 animate-card-in">
+          <span id="feedback-icon" class="text-2xl sm:text-3xl shrink-0">🎯</span>
+          <div>
+            <p id="feedback-title" class="font-extrabold text-sm sm:text-base"></p>
+            <p id="feedback-subtitle" class="text-xs sm:text-sm opacity-90 font-tajawal"></p>
+          </div>
+        </div>
+
+        <!-- Academic Explanation Box (التعليل والتفسير الأكاديمي المبسط) -->
+        <div id="explanation-box" class="hidden mt-5 rounded-2xl bg-slate-950/90 border border-amber-400/40 p-5 animate-card-in">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-sm">🦂</span>
+            <h4 class="text-sm sm:text-base font-extrabold text-amber-300">
+              التعليل والتفسير الأكاديمي المبسط (زتونة العقرب):
+            </h4>
+          </div>
+          <p id="explanation-text" class="text-slate-200 font-tajawal text-sm sm:text-base leading-relaxed">
+            التفسير الأكاديمي يظهر هنا...
+          </p>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="mt-7 pt-5 border-t border-amber-500/15 flex flex-wrap items-center justify-between gap-3">
+          <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-sm font-bold transition-all disabled:opacity-40 disabled:pointer-events-none">
+            → السؤال السابق
+          </button>
+
+          <button id="next-btn" onclick="nextQuestion()" class="hidden btn-royal px-6 py-3 rounded-xl text-sm sm:text-base flex items-center gap-2">
+            <span id="next-btn-label">السؤال التالي</span>
+            <span>←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. QUICK REVIEW MODE ==================== -->
+    <section id="review-screen" class="hidden animate-card-in">
+      <div class="royal-glass rounded-3xl p-5 sm:p-8 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-gold-gradient mb-1">
+              وضع المراجعة السريعة الشاملة (50 سؤال بالحل والتعليل)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 font-tajawal">
+              راجع المنهج بالكامل في دقائق مع إظهار الإجابة الصحيحة وزتونة الشرح لكل سؤال.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="filterReview('all')" id="rev-filter-all" class="rev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-slate-950">
+              الكل (50)
+            </button>
+            <button onclick="filterReview('mcq')" id="rev-filter-mcq" class="rev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-amber-500/25">
+              اختيار من متعدد (30)
+            </button>
+            <button onclick="filterReview('tf')" id="rev-filter-tf" class="rev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-amber-500/25">
+              صح أم خطأ (20)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="review-list" class="space-y-4">
+        <!-- Review Cards injected dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== 3.5 PRE-EXAM SUMMARY MODE (مراجعة ليلة الامتحان) ==================== -->
+    <section id="summary-screen" class="hidden animate-card-in">
+      <!-- Header & Search / Filter Controls -->
+      <div class="royal-glass rounded-3xl p-5 sm:p-8 mb-6 border-amber-400/40 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-2">
+              كبسولة الإنقاذ السريعة — مبادئ محاسبة التكاليف 🦂
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-gold-gradient">
+              مراجعة ليلة الامتحان (ملخص الزتونة الرايق)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 font-tajawal mt-1">
+              كل القوانين، الجداول المقارنة، وتريكات الدكاترة في مكان واحد.. راجعهم في 10 دقايق وادخل افرم الـ 50 سؤال!
+            </p>
+          </div>
+          <!-- Quick Search Input -->
+          <div class="w-full md:w-72 relative shrink-0">
+            <input
+              type="text"
+              id="summary-search-input"
+              oninput="filterSummaryContent()"
+              placeholder="ابحث عن قانون أو مصطلح (مثال: هالسي، ABC)..."
+              class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-950/90 border border-amber-500/40 text-pearlWhite placeholder-slate-500 text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-400"
+            />
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400">🔍</span>
+          </div>
+        </div>
+
+        <!-- Chapter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-amber-500/15">
+          <button onclick="selectSummaryTab('all')" id="sum-tab-all" class="sum-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-slate-950 transition-all">
+            كل الكبسولات (5)
+          </button>
+          <button onclick="selectSummaryTab('sec1')" id="sum-tab-sec1" class="sum-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900/90 text-slate-300 border border-amber-500/25 hover:border-amber-400/60 transition-all">
+            1. أساسيات وتبويب التكاليف
+          </button>
+          <button onclick="selectSummaryTab('sec2')" id="sum-tab-sec2" class="sum-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900/90 text-slate-300 border border-amber-500/25 hover:border-amber-400/60 transition-all">
+            2. فصل التكاليف المختلطة
+          </button>
+          <button onclick="selectSummaryTab('sec3')" id="sum-tab-sec3" class="sum-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900/90 text-slate-300 border border-amber-500/25 hover:border-amber-400/60 transition-all">
+            3. نظريات التحميل و ABC
+          </button>
+          <button onclick="selectSummaryTab('sec4')" id="sum-tab-sec4" class="sum-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900/90 text-slate-300 border border-amber-500/25 hover:border-amber-400/60 transition-all">
+            4. المواد والأجور وتوزيع ت.ص.غ.م
+          </button>
+          <button onclick="selectSummaryTab('sec5')" id="sum-tab-sec5" class="sum-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900/90 text-slate-300 border border-amber-500/25 hover:border-amber-400/60 transition-all">
+            5. الأوامر والمراحل والمقاولات
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="summary-no-results" class="hidden royal-glass rounded-2xl p-8 text-center mb-6">
+        <p class="text-amber-300 font-extrabold text-base mb-1">مفيش نتيجة مطابقة لكلمة البحث دي 🦂</p>
+        <p class="text-slate-400 text-xs sm:text-sm font-tajawal">جرب تكتب كلمة تانية زي: الأولية، المستغلة، هالسي، التبادلي، أو المتجانس.</p>
+      </div>
+
+      <!-- Summary Sections Container -->
+      <div id="summary-sections-container" class="space-y-6">
+
+        <!-- SECTION 1: أساسيات وتبويب التكاليف -->
+        <article data-section="sec1" class="summary-card royal-glass rounded-3xl p-5 sm:p-7 border-amber-500/30">
+          <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-amber-500/20">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xl font-black text-amber-300">1</span>
+              <div>
+                <h3 class="text-lg sm:text-xl font-black text-amber-200">أساسيات وتبويب التكاليف (المفاهيم الذهبية)</h3>
+                <p class="text-xs text-slate-400 font-tajawal">الفرق القاتل بين التكلفة والمصروف والخسارة + معادلات التجميع وسلوك التكلفة</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-bold hidden sm:inline-block">أساسي في البابل شيت</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-sky-500/30">
+              <div class="text-xs font-black text-sky-400 mb-1">1. التكلفة غير المستنفدة (أصل)</div>
+              <p class="text-xs sm:text-sm text-slate-300 font-tajawal leading-relaxed">
+                تضحية اقتصادية ما زالت تحمل منفعة مستقبلية (مثل: مخزون الخامات ومخزون الإنتاج التام آخر المدة) ← <span class="text-sky-300 font-bold">تظهر في قائمة المركز المالي (الميزانية)</span>.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-emerald-500/30">
+              <div class="text-xs font-black text-emerald-400 mb-1">2. التكلفة المستنفدة (مصروف)</div>
+              <p class="text-xs sm:text-sm text-slate-300 font-tajawal leading-relaxed">
+                جزء من التكلفة استُخدم وحقق إيراداً خلال الفترة (مثل: تكلفة البضاعة المباعة + المصروفات الإدارية والتسويقية) ← <span class="text-emerald-300 font-bold">تُخصم بقائمة الدخل</span>.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-rose-500/30">
+              <div class="text-xs font-black text-rose-400 mb-1">3. الخسارة (Loss)</div>
+              <p class="text-xs sm:text-sm text-slate-300 font-tajawal leading-relaxed">
+                تكلفة مستنفدة <span class="text-rose-300 font-bold">بدون تحقيق أي إيراد أو منفعة</span> (مثل: التلف غير المسموح به، الحريق، الوقت الضائع غير العادي) ← <span class="text-rose-300 font-bold">تُرحل لقائمة الدخل (أ.خ)</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Equations Box -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+            <div class="p-4 rounded-2xl bg-gradient-to-l from-amber-500/15 to-slate-950 border border-amber-400/40">
+              <div class="text-xs font-bold text-amber-300 mb-1">معادلة التكلفة الأولية (Prime Cost):</div>
+              <div class="text-sm sm:text-base font-black text-pearlWhite">
+                التكلفة الأولية = مواد مباشرة + أجور مباشرة
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1 font-tajawal">* تضم العناصر المباشرة فقط (لا تشمل أي تكاليف غير مباشرة).</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-gradient-to-l from-amber-500/15 to-slate-950 border border-amber-400/40">
+              <div class="text-xs font-bold text-amber-300 mb-1">معادلة تكلفة التحويل / التشكيل (Conversion Cost):</div>
+              <div class="text-sm sm:text-base font-black text-pearlWhite">
+                تكلفة التحويل = أجور مباشرة + ت.ص.غ.م
+              </div>
+              <div class="text-[11px] text-amber-200/80 mt-1 font-tajawal">🦂 تريكة: الأجور المباشرة عنصر مشترك في المعادلتين!</div>
+            </div>
+          </div>
+
+          <!-- Cost Behavior Table & Decision Costs -->
+          <div class="overflow-x-auto rounded-2xl border border-amber-500/25 mb-4">
+            <table class="w-full text-right text-xs sm:text-sm">
+              <thead class="bg-amber-500/15 text-amber-200 font-extrabold">
+                <tr>
+                  <th class="p-3">نوع التكلفة (داخل المدى الملائم)</th>
+                  <th class="p-3">سلوك الإجمالي</th>
+                  <th class="p-3">سلوك نصيب الوحدة الواحدة</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-950/70 font-tajawal">
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">التكلفة المتغيرة (Variable)</td>
+                  <td class="p-3 text-emerald-300 font-bold">متغير طردياً مع حجم النشاط</td>
+                  <td class="p-3 text-sky-300 font-bold">ثابت لا يتغير للوحدة</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">التكلفة الثابتة (Fixed)</td>
+                  <td class="p-3 text-sky-300 font-bold">ثابت لا يتغير في الإجمالي</td>
+                  <td class="p-3 text-rose-300 font-bold">متغير عكسياً (يقل كلما زاد الإنتاج)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-amber-500/25 text-xs sm:text-sm text-slate-300 font-tajawal leading-relaxed">
+            <span class="text-amber-300 font-extrabold">📌 تكاليف اتخاذ القرار: </span>
+            <strong>التكلفة الملائمة</strong> يجب أن تكون (مستقبلية + تختلف بين البدائل). أما <strong>التكلفة الغارقة (Sunk Cost)</strong> فهي تاريخية حدثت في الماضي ولا يمكن استردادها (مثل إهلاك آلة قديمة) فهي <span class="text-rose-400 font-bold">غير ملائمة</span>. بينما <strong>تكلفة الفرصة البديلة</strong> هي أقصى عائد مفقود نتيجة رفض أفضل بديل تالٍ وهي <span class="text-emerald-400 font-bold">ملائمة جداً</span>.
+          </div>
+        </article>
+
+        <!-- SECTION 2: فصل التكاليف المختلطة -->
+        <article data-section="sec2" class="summary-card royal-glass rounded-3xl p-5 sm:p-7 border-amber-500/30">
+          <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-amber-500/20">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xl font-black text-amber-300">2</span>
+              <div>
+                <h3 class="text-lg sm:text-xl font-black text-amber-200">فصل التكاليف المختلطة (طريقة الحد الأعلى والأدنى)</h3>
+                <p class="text-xs text-slate-400 font-tajawal">أضمن مسألة في الامتحان — خطوات الحل في 30 ثانية</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">مسألة مضمونة</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-l from-amber-500/15 to-slate-950 border border-amber-400/50 text-center mb-4">
+            <div class="text-xs text-amber-300 font-bold mb-1">المعادلة العامة للخط المستقيم (التكلفة المختلطة):</div>
+            <div class="text-xl sm:text-2xl font-black text-pearlWhite tracking-wide">
+              ص = أ + ب س
+            </div>
+            <div class="text-xs text-slate-300 mt-1.5 font-tajawal">
+              حيث: (ص) إجمالي التكلفة المختلطة | (أ) الشق الثابت الإجمالي | (ب) معدل التغير للوحدة | (س) حجم النشاط
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/25">
+              <div class="text-xs font-extrabold text-amber-300 mb-1.5">الخطوة الأولى: حساب معدل التغير للوحدة (ب)</div>
+              <div class="p-2.5 rounded-xl bg-slate-900 text-center font-black text-sm sm:text-base text-emerald-300 border border-emerald-500/30">
+                ب = (تكلفة أعلى نشاط - تكلفة أدنى نشاط) ÷ (أعلى نشاط - أدنى نشاط)
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/25">
+              <div class="text-xs font-extrabold text-amber-300 mb-1.5">الخطوة الثانية: حساب الشق الثابت (أ)</div>
+              <div class="p-2.5 rounded-xl bg-slate-900 text-center font-black text-sm sm:text-base text-sky-300 border border-sky-500/30">
+                أ = إجمالي التكلفة (ص) - (ب × حجم النشاط س)
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-xs sm:text-sm text-rose-200 font-tajawal">
+            <span class="font-black text-rose-300">⚠️ احذر تريكة الدكتور: </span>
+            عند اختيار النقطتين من الجدول، نختار <span class="underline font-bold">أعلى مستوى نشاط (س) وأدنى مستوى نشاط (س)</span> وما يقابلهما من تكاليف، وليس أعلى وأقل رقم تكلفة!
+          </div>
+        </article>
+
+        <!-- SECTION 3: نظريات تحميل التكاليف و ABC -->
+        <article data-section="sec3" class="summary-card royal-glass rounded-3xl p-5 sm:p-7 border-amber-500/30">
+          <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-amber-500/20">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xl font-black text-amber-300">3</span>
+              <div>
+                <h3 class="text-lg sm:text-xl font-black text-amber-200">نظريات تحميل التكاليف ونظام (ABC)</h3>
+                <p class="text-xs text-slate-400 font-tajawal">الكلية vs المتغيرة vs المستغلة + مستويات الأنشطة ومسببات التكلفة</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="overflow-x-auto rounded-2xl border border-amber-500/25 mb-5">
+            <table class="w-full text-right text-xs sm:text-sm">
+              <thead class="bg-amber-500/15 text-amber-200 font-extrabold">
+                <tr>
+                  <th class="p-3">وجه المقارنة</th>
+                  <th class="p-3">النظرية الإجمالية (الكلية)</th>
+                  <th class="p-3">النظرية المتغيرة (الحدية)</th>
+                  <th class="p-3">نظرية الطاقة المستغلة</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-950/75 font-tajawal">
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">تكلفة الإنتاج وتقييم المخزون</td>
+                  <td class="p-3">مباشرة + ت.ص.غ.م متغيرة + <span class="text-emerald-300 font-bold">كل ت.ص.غ.م الثابتة</span></td>
+                  <td class="p-3">مباشرة + ت.ص.غ.م متغيرة <span class="text-rose-300 font-bold">فقط</span></td>
+                  <td class="p-3">مباشرة + ت.ص.غ.م متغيرة + <span class="text-sky-300 font-bold">الجزء المستغل من الثابتة</span></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">ما يُرحل لقائمة الدخل كعبء فترة</td>
+                  <td class="p-3">التكاليف التسويقية والإدارية فقط</td>
+                  <td class="p-3">كل التكاليف الثابتة (صناعية وتسويقية وإدارية)</td>
+                  <td class="p-3">تكلفة الطاقة غير المستغلة + التسويقية والإدارية</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">الاستخدام والأغراض</td>
+                  <td class="p-3 text-emerald-300 font-bold">مقبولة خارجياً (GAAP) وللضرائب</td>
+                  <td class="p-3 text-sky-300 font-bold">للقرارات الإدارية قصيرة الأجل والتسعير</td>
+                  <td class="p-3 text-amber-200 font-bold">للرقابة على استغلال الطاقات المتاحة</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-400/35">
+              <div class="text-xs font-extrabold text-amber-300 mb-1">معادلة الطاقة المستغلة:</div>
+              <div class="text-xs sm:text-sm font-black text-pearlWhite">
+                نسبة الاستغلال = (الإنتاج الفعلي ÷ الطاقة القصوى أو المتاحة) × 100
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 font-tajawal">
+                * يتساوى صافي الربح بين الإجمالية والمتغيرة فقط عندما يتساوى الإنتاج مع المبيعات.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-400/35">
+              <div class="text-xs font-extrabold text-amber-300 mb-1">نظام التكاليف على أساس الأنشطة (ABC):</div>
+              <p class="text-xs text-slate-300 font-tajawal leading-relaxed">
+                يخصص ت.ص.غ.م عبر <span class="text-amber-200 font-bold">مجمعات تكلفة الأنشطة ومسببات التكلفة</span> (مثل: عدد مرات تجهيز الآلات، عدد أوامر الشراء، ساعات الفحص) بدلاً من الأساس الحجمي التقليدي.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 4: المواد والأجور وتوزيع ت.ص.غ.م -->
+        <article data-section="sec4" class="summary-card royal-glass rounded-3xl p-5 sm:p-7 border-amber-500/30">
+          <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-amber-500/20">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xl font-black text-amber-300">4</span>
+              <div>
+                <h3 class="text-lg sm:text-xl font-black text-amber-200">المحاسبة عن المواد والأجور وتوزيع ت.ص.غ.م</h3>
+                <p class="text-xs text-slate-400 font-tajawal">تسعير المخزون + قوانين الأجور التشجيعية + طرق توزيع مراكز الخدمات</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Materials & Spoilage Rules -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/25">
+              <div class="text-xs font-extrabold text-amber-300 mb-1.5">📦 تسعير المنصرف من المخازن:</div>
+              <ul class="text-xs text-slate-300 font-tajawal space-y-1.5 list-disc list-inside">
+                <li><strong>في التضخم (الأسعار بتزيد):</strong> طريقة <span class="text-emerald-300 font-bold">FIFO</span> تُعطي أقل تكلفة مبيعات وأعلى صافي ربح وأعلى قيمة لمخزون آخر المدة.</li>
+                <li><strong>المتوسط المرجح:</strong> يُخفف حدة التقلبات السعرية.</li>
+                <li><strong>المرتجع من الإنتاج للمخزن:</strong> يُثبت <span class="text-amber-200 font-bold">بنفس السعر الذي صُرف به أصلاً</span>.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/25">
+              <div class="text-xs font-extrabold text-amber-300 mb-1.5">⚖️ معالجة العجز والتلف والوقت الضائع:</div>
+              <ul class="text-xs text-slate-300 font-tajawal space-y-1.5 list-disc list-inside">
+                <li><strong>الطبيعي (المسموح به):</strong> يُحمّل على <span class="text-sky-300 font-bold">حـ/ مراقبة ت.ص.غ.م</span> (ضمن تكلفة الإنتاج).</li>
+                <li><strong>غير الطبيعي (غير المسموح به):</strong> يُرحل إلى <span class="text-rose-300 font-bold">قائمة الدخل (حـ/ أ.خ) كخسارة</span> (أو يُحمّل على المتسبب).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Wage Systems Table -->
+          <div class="overflow-x-auto rounded-2xl border border-amber-500/25 mb-5">
+            <table class="w-full text-right text-xs sm:text-sm">
+              <thead class="bg-amber-500/15 text-amber-200 font-extrabold">
+                <tr>
+                  <th class="p-3">نظام الأجر التشجيعي</th>
+                  <th class="p-3">معادلة حساب الأجر الإجمالي / المكافأة</th>
+                  <th class="p-3">ملاحظة الامتحان</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-950/75 font-tajawal">
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">طريقة هالسي (Halsey)</td>
+                  <td class="p-3 font-bold text-pearlWhite">(الوقت الفعلي × أجر الساعة) + 50% × (الوقت المتوفر × أجر الساعة)</td>
+                  <td class="p-3 text-slate-400">الوقت المتوفر = المعياري - الفعلي</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">طريقة روان (Rowan)</td>
+                  <td class="p-3 font-bold text-pearlWhite">الأجر الفعلي + [ الأجر الفعلي × (الوقت المتوفر ÷ الوقت المعياري) ]</td>
+                  <td class="p-3 text-slate-400">تحمي المنشأة من أخطاء التقدير</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">طريقة تايلور (Taylor)</td>
+                  <td class="p-3 font-bold text-pearlWhite">فئتان للأجر بالقطعة: فئة مرتفعة (≥ المعيار) وفئة منخفضة (&lt; المعيار)</td>
+                  <td class="p-3 text-slate-400">بدون ضمان حد أدنى للأجر</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-amber-300">الأجر بضمان حد أدنى</td>
+                  <td class="p-3 font-bold text-emerald-300">نحسب الأجر بالقطعة والأجر الزمني ونختار الأكبر منهما</td>
+                  <td class="p-3 text-slate-400">يضمن للعامل أجره الزمني</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Overhead Allocation -->
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-amber-500/25 text-xs sm:text-sm text-slate-300 font-tajawal leading-relaxed">
+            <div class="font-extrabold text-amber-300 mb-1.5">🏭 توزيع مراكز الخدمات على مراكز الإنتاج (من الأقل دقة للأدق):</div>
+            <p class="mb-2">
+              <strong>1. الإجمالي</strong> ← <strong>2. الانفرادي (المباشر)</strong>: يتجاهل الخدمات المتبادلة ← <strong>3. التنازلي</strong>: يرتب المراكز تنازلياً حسب خدمة المراكز الأخرى (اتجاه واحد) ← <strong>4. التبادلي (الجبرية)</strong>: <span class="text-emerald-300 font-bold">أدق طريقة</span> وتعترف بالخدمات المتبادلة في الاتجاهين.
+            </p>
+            <p class="text-amber-200/90">
+              <strong>أشهر أسس التوزيع:</strong> الإيجار والإنارة (المساحة م²) | شئون العاملين والمطعم والعيادة (عدد العمال) | القوى المحركة (ساعات تشغيل الآلات × القدرة بالحصان) | الاستهلاك (قيمة الآلات).
+            </p>
+          </div>
+        </article>
+
+        <!-- SECTION 5: الأوامر الإنتاجية والمراحل والمقاولات -->
+        <article data-section="sec5" class="summary-card royal-glass rounded-3xl p-5 sm:p-7 border-amber-500/30">
+          <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-amber-500/20">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xl font-black text-amber-300">5</span>
+              <div>
+                <h3 class="text-lg sm:text-xl font-black text-amber-200">نظام الأوامر الإنتاجية ونظام المراحل</h3>
+                <p class="text-xs text-slate-400 font-tajawal">مقارنة سريعة + تريكات الإنتاج المتجانس وفروق التحميل</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/30">
+              <div class="text-sm font-black text-amber-300 mb-2">📋 نظام تكاليف الأوامر الإنتاجية:</div>
+              <ul class="text-xs text-slate-300 font-tajawal space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>يُطبق في الصناعات <strong>غير النمطية</strong> حسب مواصفات كل عميل (مطابع، أثاث، مقاولات).</li>
+                <li>تُفتح <strong>بطاقة تكلفة مستقلة</strong> لكل أمر إنتاجي.</li>
+                <li>رصيد حـ/ مراقبة الإنتاج تحت التشغيل آخر الفترة = مجموع تكاليف الأوامر غير المكتملة.</li>
+                <li>علاوة الأجر الإضافي بناءً على طلب العميل لاستعجال طلبيته تُحمّل مباشرة على <strong>أمره الإنتاجي</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/30">
+              <div class="text-sm font-black text-amber-300 mb-2">⚙️ نظام تكاليف المراحل الإنتاجية:</div>
+              <ul class="text-xs text-slate-300 font-tajawal space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>يُطبق في الصناعات <strong>النمطية المستمرة</strong> (غزل ونسيج، أسمنت، كيماويات).</li>
+                <li><strong>الإنتاج المتجانس (المعادل)</strong> = الوحدات الفعلية × نسبة الإتمام.</li>
+                <li>إذا أُضيفت المواد في <strong>بداية المرحلة</strong> ← نصيب تحت التشغيل آخر الفترة = <span class="text-emerald-300 font-bold">100%</span>.</li>
+                <li>إذا أُضيفت المواد في <strong>نهاية المرحلة</strong> ← نصيب تحت التشغيل آخر الفترة = <span class="text-rose-300 font-bold">0%</span>.</li>
+                <li>تتطابق نتائج المتوسط المرجح و FIFO عند عدم وجود مخزون تحت التشغيل أول الفترة.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-amber-500/25 text-xs sm:text-sm text-slate-300 font-tajawal">
+            <span class="text-amber-300 font-extrabold">💡 تريكة فروق التحميل: </span>
+            التكاليف المحمّلة = النشاط الفعلي × معدل التحميل التقديري. إذا كانت (المحمّلة &lt; الفعلية) ← <span class="text-rose-300 font-bold">نقص تحميل</span>، وإذا كانت (المحمّلة &gt; الفعلية) ← <span class="text-emerald-300 font-bold">زيادة تحميل</span>.
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom CTA Banner to Launch Exam -->
+      <div class="mt-8 royal-glass rounded-3xl p-6 sm:p-8 text-center border-2 border-amber-400/60 bg-gradient-to-b from-amber-500/15 to-slate-950">
+        <h3 class="text-xl sm:text-2xl font-black text-gold-gradient mb-2">
+          جاهز تفرم الامتحان بعد الزتونة دي؟ 🦂🔥
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 font-tajawal mb-5 max-w-xl mx-auto">
+          اختبر نفسك دلوقتي في الـ 50 سؤال الشاملين (30 اختيار من متعدد + 20 صح وخطأ) واستلم شهادتك الذهبية!
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="startExam('all')" class="btn-royal px-7 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2">
+            <span>جاهز تفرم الامتحان؟ ابدأ الـ 50 سؤال دلوقتي 🚀</span>
+          </button>
+          <button onclick="startExam('mcq')" class="px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-amber-400/40 text-amber-200 font-bold text-xs sm:text-sm transition-all">
+            ابدأ بالاختيار من متعدد (30)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FINAL RESULTS & LUXURY CERTIFICATE SCREEN ==================== -->
+    <section id="results-screen" class="hidden animate-card-in">
+      <!-- Luxury Gold-Framed Certificate -->
+      <div id="certificate-card" class="royal-glass rounded-3xl p-6 sm:p-10 border-2 border-amber-400/70 relative overflow-hidden text-center shadow-2xl">
+        <!-- Inner Ornate Gold Border -->
+        <div class="border border-amber-400/35 rounded-2xl p-5 sm:p-9 relative">
+          <!-- Corner Ornaments -->
+          <div class="w-8 h-8 border-t-2 border-r-2 border-amber-400 absolute top-3 right-3"></div>
+          <div class="w-8 h-8 border-t-2 border-l-2 border-amber-400 absolute top-3 left-3"></div>
+          <div class="w-8 h-8 border-b-2 border-r-2 border-amber-400 absolute bottom-3 right-3"></div>
+          <div class="w-8 h-8 border-b-2 border-l-2 border-amber-400 absolute bottom-3 left-3"></div>
+
+          <!-- Top Portrait Seal (Same Size as Scorpion Seal) -->
+          <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-b from-amber-500/25 to-slate-950 border-2 border-amber-400 overflow-hidden flex items-center justify-center mb-4 scorpion-glow">
+            <img
+              src="5796459739695747669.jpg"
+              alt="أخوك العقرب"
+              class="w-full h-full object-cover object-top"
+              onerror="this.onerror=null;this.src='https://placehold.co/160x160/0f172a/D4AF37?text=🦂';"
+            />
+          </div>
+
+          <p class="text-xs sm:text-sm font-bold tracking-wider text-amber-300 uppercase mb-1">
+            منصة المحاسبة مع أخوك العقرب — قسم المحاسبة
+          </p>
+          <h2 class="text-2xl sm:text-4xl font-black text-gold-gradient mb-3">
+            شهادة تفوق أكاديمي من أخوك العقرب
+          </h2>
+          <p class="text-slate-300 font-tajawal text-sm sm:text-base mb-4">
+            تشهد إدارة المنصة بأن الطالب / المحاسب المتميز:
+          </p>
+
+          <!-- Student Name -->
+          <div class="inline-block px-8 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-400/40 mb-5">
+            <span id="cert-student-name" class="text-xl sm:text-3xl font-black text-amber-200">
+              بطل المحاسبة
+            </span>
+          </div>
+
+          <p class="text-slate-300 font-tajawal text-sm sm:text-base max-w-xl mx-auto mb-5 leading-relaxed">
+            قد اجتاز بنجاح معسكر المراجعة النهائية في مادة <span class="text-amber-300 font-bold">مبادئ محاسبة التكاليف (نظم)</span> وحصل على اللقب الأكاديمي:
+          </p>
+
+          <!-- Earned Rank Badge -->
+          <div class="mb-7">
+            <span id="cert-rank-badge" class="inline-block px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500/25 via-amber-400/30 to-amber-500/25 border border-amber-300 text-lg sm:text-2xl font-black text-amber-200 shadow-lg">
+              ملك الميزانيات والتكاليف 👑
+            </span>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mb-7">
+            <div class="bg-slate-950/80 border border-amber-500/25 rounded-2xl p-3">
+              <div class="text-xs text-slate-400 mb-1">النسبة المئوية</div>
+              <div id="cert-percentage" class="text-xl sm:text-2xl font-black text-amber-300">100%</div>
+            </div>
+            <div class="bg-slate-950/80 border border-amber-500/25 rounded-2xl p-3">
+              <div class="text-xs text-slate-400 mb-1">إجمالي النقاط</div>
+              <div id="cert-score" class="text-xl sm:text-2xl font-black text-amber-200">500</div>
+            </div>
+            <div class="bg-slate-950/80 border border-emerald-500/30 rounded-2xl p-3">
+              <div class="text-xs text-slate-400 mb-1">إجابات صحيحة</div>
+              <div id="cert-correct" class="text-xl sm:text-2xl font-black text-emerald-400">50</div>
+            </div>
+            <div class="bg-slate-950/80 border border-rose-500/30 rounded-2xl p-3">
+              <div class="text-xs text-slate-400 mb-1">إجابات خاطئة</div>
+              <div id="cert-wrong" class="text-xl sm:text-2xl font-black text-rose-400">0</div>
+            </div>
+          </div>
+
+          <!-- Signature Footer -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-amber-500/25 text-xs sm:text-sm text-slate-400">
+            <div>
+              <span class="block text-amber-300 font-bold">التوقيع: أخوك العقرب 🦂</span>
+              <span>خبير تبسيط محاسبة التكاليف</span>
+            </div>
+            <div id="cert-date" class="font-tajawal text-slate-400"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div id="no-print-actions" class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <button onclick="window.print()" class="btn-royal px-6 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2">
+          <span>🖨️</span>
+          <span>طباعة / حفظ الشهادة PDF</span>
+        </button>
+        <button onclick="retakeCurrentMode()" class="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-amber-400/40 text-amber-200 font-bold text-sm sm:text-base transition-all">
+          🔄 إعادة الاختبار مرة أخرى
+        </button>
+        <button onclick="goHome()" class="px-6 py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-900 border border-slate-700 text-slate-300 font-bold text-sm sm:text-base transition-all">
+          🏠 القائمة الرئيسية
+        </button>
+      </div>
+
+      <!-- Missed Questions Review List -->
+      <div id="missed-review-section" class="mt-10 hidden">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-2xl">📌</span>
+          <h3 class="text-lg sm:text-xl font-black text-amber-300">
+            مراجعة الأسئلة التي أخطأت فيها (عشان متقعش فيها في الفاينل):
+          </h3>
+        </div>
+        <div id="missed-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-amber-500/10 mt-8">
+    <p>تم التصميم والتطوير بكل حب لـ اخواتي الصغيرين — <span class="text-amber-400 font-bold">المحاسبة مع أخوك العقرب 🦂</span></p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: QUESTION BANK & GAMIFIED ENGINE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. COMPREHENSIVE 50-QUESTION BANK (30 MCQ + 20 TRUE/FALSE)
+    // =========================================================================
+    const QUESTIONS_DB = [
+      // ==================== PART 1: 30 MCQ QUESTIONS ====================
+      {
+        id: 1,
+        type: 'mcq',
+        chapter: 'الفصل الأول: مفاهيم ومصطلحات التكاليف',
+        question: 'اشترت منشأة صناعية خامات بمبلغ 100,000 جنيه، استخدمت منها في الإنتاج خلال الفترة ما قيمته 70,000 جنيه، وباعَت من الإنتاج التام ما تكلفته 50,000 جنيه، وتعرضت خامات بالمخازن لتلف غير مسموح به قدره 5,000 جنيه. فإن "التكلفة المستنفدة" التي تُحمّل على قائمة الدخل تبلغ:',
+        options: [
+          '70,000 جنيه',
+          '55,000 جنيه',
+          '50,000 جنيه',
+          '75,000 جنيه'
+        ],
+        correctIndex: 1,
+        explanation: 'تريكة الامتحان: التكلفة المستنفدة هي الجزء من التكلفة الذي استُخدم وحقق إيراداً (تكلفة البضاعة المباعة = 50,000 ج) مضافاً إليه الجزء الذي فُقد بدون مقابل (التلف غير المسموح به ويُعتبر خسارة = 5,000 ج)، وبالتالي إجمالي التكلفة المستنفدة بقائمة الدخل = 50,000 + 5,000 = 55,000 جنيه. أما الباقي (المخزون السلعي) فتكلفة غير مستنفدة (أصل بالميزانية).'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        chapter: 'الفصل الأول: مفاهيم ومصطلحات التكاليف',
+        question: 'الفرق الجوهري بين "التكلفة" (Cost) و"المصروف" (Expense) و"الخسارة" (Loss) يتمثل في أن:',
+        options: [
+          'التكلفة تضحية اقتصادية مقابل منفعة مستقبلية، والمصروف تكلفة مستنفدة حققت إيراداً، والخسارة تكلفة مستنفدة بدون عائد',
+          'التكلفة والمصروف مترادفان تماماً، بينما الخسارة تظهر في قائمة المركز المالي فقط',
+          'المصروف يظهر ضمن الأصول المتداولة، بينما التكلفة تُقفل في حساب الأرباح والخسائر',
+          'الخسارة هي تضحية اختيارية، بينما التكلفة تضحية إجبارية لا يقابلها منفعة'
+        ],
+        correctIndex: 0,
+        explanation: 'التعريف العلمي الدقيق: التكلفة هي تضحية اقتصادية للحصول على منفعة (أصل/تكلفة غير مستنفدة)، فإذا استُنفدت هذه المنفعة في سبيل تحقيق إيراد تحولت إلى "مصروف" (تكلفة مستنفدة)، أما إذا استُنفدت دون تحقيق إيراد (مثل الحريق أو التلف غير المسموح به) تحولت إلى "خسارة".'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        chapter: 'الفصل الثاني: تبويب وتصنيف التكاليف',
+        question: 'إذا علمت أن التكلفة الأولية لإحدى الوحدات المنتجة تبلغ 120 جنيه، وتكلفة التحويل (التشكيل) تبلغ 90 جنيه، وكانت التكاليف الصناعية غير المباشرة 40 جنيه، فإن تكلفة المواد المباشرة للوحدة تساوي:',
+        options: [
+          '80 جنيه',
+          '70 جنيه',
+          '50 جنيه',
+          '30 جنيه'
+        ],
+        correctIndex: 1,
+        explanation: 'الحل خطوة بخطوة: 1) تكلفة التحويل = أجور مباشرة + ت.ص.غ.م ← 90 = أجور مباشرة + 40 ← إذن الأجور المباشرة = 50 جنيه. 2) التكلفة الأولية = مواد مباشرة + أجور مباشرة ← 120 = مواد مباشرة + 50 ← إذن المواد المباشرة = 70 جنيه. احفظ المعادلتين دول زي اسمك!'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        chapter: 'الفصل الثاني: تبويب وتصنيف التكاليف',
+        question: 'أي من التكاليف التالية يُعد مثالاً نموذجياً على "التكلفة الغارقة" (Sunk Cost) التي لا تؤثر في اتخاذ القرارات الإدارية المستقبلية؟',
+        options: [
+          'تكلفة المواد الخام اللازمة لتنفيذ طلبية جديدة',
+          'القيمة الدفترية لآلة قديمة تم شراؤها منذ 4 سنوات ويجري التفكير في استبدالها',
+          'الإيراد المفقود نتيجة رفض عرض تأجير مخزن للشركة',
+          'أجور العمالة الإضافية المطلوبة لزيادة الورديات'
+        ],
+        correctIndex: 1,
+        explanation: 'التكلفة الغارقة هي تكلفة تاريخية حدثت في الماضي ولا يمكن استردادها أو تغييرها بأي قرار حالي أو مستقبلي (مثل القيمة الدفترية أو إهلاك آلة قديمة)، لذا فهي تكلفة غير ملائمة لاتخاذ القرار.'
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        chapter: 'الفصل الثاني: تبويب وتصنيف التكاليف',
+        question: 'تُعرّف "تكلفة الفرصة البديلة" (Opportunity Cost) في محاسبة التكاليف بأنها:',
+        options: [
+          'أقل تكلفة ممكنة لإنتاج الوحدة في ظل الطاقة القصوى',
+          'أقصى عائد (ربح) مفقود نتيجة تفضيل بديل معين والتضحية بأفضل بديل تالٍ له',
+          'الفرق بين التكلفة الفعلية والتكلفة المعيارية للإنتاج',
+          'التكاليف الثابتة التي تتحملها المنشأة في حالة التوقف المؤقت'
+        ],
+        correctIndex: 1,
+        explanation: 'تكلفة الفرصة البديلة ليست نفقة فعلية تُسجل في الدفاتر، بل هي أقصى عائد (ربح) ضاع على المنشأة نتيجة اختيار بديل ورفض أفضل بديل آخر متاح، وهي تكلفة ملائمة جداً عند المفاضلة بين البدائل.'
+      },
+      {
+        id: 6,
+        type: 'mcq',
+        chapter: 'الفصل الثالث: سلوك التكاليف وفصل الشق الثابت والمتغير',
+        question: 'في معادلة التكلفة المختلطة (ص = أ + ب س)، إذا زاد حجم النشاط (س) بنسبة 20% داخل المدى الملائم، فإن:',
+        options: [
+          'إجمالي التكاليف الثابتة (أ) يزيد بنسبة 20% ونصيب الوحدة المتغير (ب) يقل',
+          'نصيب الوحدة من التكلفة المتغيرة (ب) يظل ثابتاً، بينما نصيب الوحدة من التكلفة الثابتة (أ ÷ س) ينخفض',
+          'إجمالي التكاليف المختلطة (ص) يزيد بنسبة 20% تماماً',
+          'كل من (أ) و (ب) يتغيران طردياً مع حجم النشاط'
+        ],
+        correctIndex: 1,
+        explanation: 'أشهر تريكة في سلوك التكاليف: داخل المدى الملائم، التكلفة المتغيرة ثابتة للوحدة ومتغيرة في الإجمالي، بينما التكلفة الثابتة ثابتة في الإجمالي ومتغيرة للوحدة عكسياً (كلما زاد الإنتاج قل نصيب الوحدة من الثابت).'
+      },
+      {
+        id: 7,
+        type: 'mcq',
+        chapter: 'الفصل الثالث: سلوك التكاليف وفصل الشق الثابت والمتغير',
+        question: 'باستخدام طريقة "أعلى وأدنى مستوى نشاط"، بلغت تكلفة الصيانة 50,000 جنيه عند مستوى 8,000 ساعة تشغيل، و38,000 جنيه عند مستوى 5,000 ساعة تشغيل. فإن معادلة خط التكلفة (ص = أ + ب س) هي:',
+        options: [
+          'ص = 18,000 + 4 س',
+          'ص = 20,000 + 4 س',
+          'ص = 15,000 + 5 س',
+          'ص = 18,000 + 6.25 س'
+        ],
+        correctIndex: 0,
+        explanation: '1) معدل التغير (ب) = (أعلى تكلفة - أدنى تكلفة) ÷ (أعلى نشاط - أدنى نشاط) = (50,000 - 38,000) ÷ (8,000 - 5,000) = 12,000 ÷ 3,000 = 4 جنيه/ساعة. 2) الشق الثابت (أ) = 50,000 - (4 × 8,000) = 50,000 - 32,000 = 18,000 جنيه. إذن المعادلة: ص = 18,000 + 4 س.'
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        chapter: 'الفصل الثالث: سلوك التكاليف وفصل الشق الثابت والمتغير',
+        question: 'عند تطبيق طريقة أعلى وأدنى مستوى نشاط، إذا كانت هناك بيانات لـ 4 شهور، فإن الاختيار الصحيح للنقطتين يعتمد على:',
+        options: [
+          'أعلى رقم تكلفة وأقل رقم تكلفة بغض النظر عن حجم النشاط',
+          'أعلى مستوى نشاط وأدنى مستوى نشاط وما يقابلهما من تكاليف',
+          'متوسط الشهور الأربعة مقسوماً على 2',
+          'أول شهر وآخر شهر في الفترة المحاسبية'
+        ],
+        correctIndex: 1,
+        explanation: 'تريكة خبيثة في الامتحان: المعيار الحاكم في اختيار النقطتين هو "حجم النشاط" (س) وليس التكلفة (ص)! نختار أعلى حجم نشاط وأدنى حجم نشاط حتى لو تصادف وجود تكلفة أعلى في شهر آخر.'
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        chapter: 'الفصل الرابع: نظريات تحميل التكاليف',
+        question: 'تختلف "نظرية التكاليف المتغيرة (الحدية)" عن "نظرية التكاليف الإجمالية (الكلية)" في معالجة:',
+        options: [
+          'التكاليف الصناعية المباشرة فقط',
+          'التكاليف الصناعية غير المباشرة الثابتة',
+          'التكاليف التسويقية المتغيرة',
+          'تكلفة المواد الخام المباشرة'
+        ],
+        correctIndex: 1,
+        explanation: 'جوهر الخلاف بين النظريات هو التكاليف غير المباشرة الثابتة: النظرية الإجمالية تُحمّل الإنتاج بكل التكاليف (ثابتة ومتغيرة)، بينما النظرية المتغيرة تُحمّل الإنتاج بالتكاليف المتغيرة فقط وتعتبر كل التكاليف الثابتة "تكاليف فترة" تُرحل لقائمة الدخل مباشرة.'
+      },
+      {
+        id: 10,
+        type: 'mcq',
+        chapter: 'الفصل الرابع: نظريات تحميل التكاليف',
+        question: 'وفقاً لنظرية "التكاليف المستغلة" (الطاقة المستغلة)، إذا بلغت التكاليف الصناعية غير المباشرة الثابتة 100,000 جنيه، وكانت الطاقة الإنتاجية القصوى 10,000 وحدة، والإنتاج الفعلي 8,000 وحدة، فإن الجزء المحمّل على تكلفة الإنتاج هو:',
+        options: [
+          '100,000 جنيه',
+          '80,000 جنيه',
+          '20,000 جنيه',
+          'Zero (لا شيء)'
+        ],
+        correctIndex: 1,
+        explanation: 'نسبة الاستغلال = الإنتاج الفعلي ÷ الطاقة القصوى (أو المتاحة) = 8,000 ÷ 10,000 = 80%. وفقاً لنظرية الطاقة المستغلة، يُحمّل الإنتاج بالجزء المستغل من التكاليف الثابتة = 100,000 × 80% = 80,000 جنيه، أما الـ 20,000 جنيه الباقية فتُعتبر "تكلفة طاقة غير مستغلة" وتُرحل لقائمة الدخل.'
+      },
+      {
+        id: 11,
+        type: 'mcq',
+        chapter: 'الفصل الرابع: نظريات تحميل التكاليف',
+        question: 'في أي حالة يتساوى صافي الربح المحاسبي المحسوب وفقاً لنظرية التكاليف الإجمالية مع صافي الربح وفقاً لنظرية التكاليف المتغيرة؟',
+        options: [
+          'عندما يكون حجم الإنتاج أكبر من حجم المبيعات',
+          'عندما يكون حجم الإنتاج مساوياً تماماً لحجم المبيعات (عدم وجود تغير في المخزون)',
+          'عندما يكون حجم المبيعات أكبر من حجم الإنتاج',
+          'لا يمكن أن يتساوى صافي الربح بين النظريتين إطلاقاً'
+        ],
+        correctIndex: 1,
+        explanation: 'قاعدة ذهبية للامتحان: 1) إذا تساوى الإنتاج مع المبيعات (مخزون أول = مخزون آخر) ← يتساوى صافي الربح في النظريتين. 2) إذا زاد الإنتاج عن المبيعات (زيادة المخزون) ← ربح الإجمالية أكبر. 3) إذا زادت المبيعات عن الإنتاج (نقص المخزون) ← ربح المتغيرة أكبر.'
+      },
+      {
+        id: 12,
+        type: 'mcq',
+        chapter: 'الفصل الخامس: المحاسبة عن عنصر المواد (المخزون)',
+        question: 'في ظل فترات التضخم (الارتفاع المستمر في أسعار المواد الخام)، فإن استخدام طريقة "الوارد أولاً صادر أولاً" (FIFO) في تسعير المنصرف يؤدي إلى:',
+        options: [
+          'تضخيم تكلفة الإنتاج وتخفيض قيمة مخزون آخر المدة',
+          'تخفيض تكلفة الإنتاج المبيعة وزيادة صافي الربح وتقييم مخزون آخر المدة بأحدث الأسعار',
+          'تساوي تكلفة المخزون مع طريقة الوارد أخيراً صادر أولاً',
+          'تخفيض الضرائب المستحقة على المنشأة'
+        ],
+        correctIndex: 1,
+        explanation: 'في التضخم (الأسعار بتزيد): طريقة FIFO بتصرف البضاعة القديمة الرخيصة الأول للإنتاج (فتقل التكلفة ويزيد الربح)، وتُبقي البضاعة الجديدة الغالية في المخزن (فيظهر مخزون آخر المدة بأحدث الأسعار السوقية).'
+      },
+      {
+        id: 13,
+        type: 'mcq',
+        chapter: 'الفصل الخامس: المحاسبة عن عنصر المواد (المخزون)',
+        question: 'عند جرد مخازن الخامات في نهاية الفترة، تبيّن أن الرصيد الدفتري 1,000 كجم بسعر 20 جنيه/كجم، والرصيد الفعلي 940 كجم، وأن نسبة العجز المسموح به (الطبيعي) هي 4% من الرصيد الدفتري. فإن العجز غير المسموح به يُعالج كالتالي:',
+        options: [
+          '20 كجم بقيمة 400 جنيه تُحمّل على قائمة الدخل كخسارة',
+          '60 كجم بقيمة 1,200 جنيه تُحمّل على التكاليف الصناعية غير المباشرة',
+          '40 كجم بقيمة 800 جنيه تُحمّل على قائمة الدخل كخسارة',
+          '20 كجم بقيمة 400 جنيه تُحمّل على تكلفة المواد المباشرة'
+        ],
+        correctIndex: 0,
+        explanation: 'إجمالي العجز = 1,000 - 940 = 60 كجم. العجز الطبيعي المسموح به = 1,000 × 4% = 40 كجم (يُعالج ضمن ت.ص.غ.م). العجز غير الطبيعي (غير المسموح به) = 60 - 40 = 20 كجم × 20 جنيه = 400 جنيه، ويُعتبر خسارة تُرحل لقائمة الدخل (أو يُحمّل على أمين المخزن إذا ثبت إهماله).'
+      },
+      {
+        id: 14,
+        type: 'mcq',
+        chapter: 'الفصل الخامس: المحاسبة عن عنصر المواد (المخزون)',
+        question: 'المواد الخام المرتجعة من أقسام الإنتاج إلى المخازن يتم إثباتها في بطاقة الصنف بسعر:',
+        options: [
+          'أحدث سعر شراء وارد للمخازن',
+          'السعر الذي سبق أن صُرفت به تلك المواد لقسم الإنتاج',
+          'سعر السوق الجاري في يوم الارتجاع',
+          'أقل سعر وارد خلال الشهر'
+        ],
+        correctIndex: 1,
+        explanation: 'قاعدة محاسبية: المرتجع من الإنتاج للمخزن يُثبت بنفس السعر الذي صُرف به أصلاً، أما المرتجع من المخزن للمورد فيُثبت بنفس سعر شرائه من ذلك المورد.'
+      },
+      {
+        id: 15,
+        type: 'mcq',
+        chapter: 'الفصل السادس: المحاسبة عن عنصر الأجور والعمل',
+        question: 'بلغ إجمالي الأجر المستحق لأحد العمال خلال الأسبوع 2,400 جنيه عن 48 ساعة عمل، منها 4 ساعات توقف بسبب انقطاع التيار الكهربائي المفاجئ، و2 ساعة لصيانة الآلات الدورية. فإن الأجر عن "الوقت الضائع غير العادي" يبلغ:',
+        options: [
+          '100 جنيه',
+          '200 جنيه',
+          '300 جنيه',
+          'Zero (لا يوجد وقت ضائع غير عادي)'
+        ],
+        correctIndex: 1,
+        explanation: 'معدل أجر الساعة = 2,400 ÷ 48 = 50 جنيه/ساعة. الصيانة الدورية للآلات (2 ساعة) تُعد وقتاً ضائعاً عادياً (مسموحاً به) يُحمّل على ت.ص.غ.م، بينما انقطاع التيار الكهربائي المفاجئ (4 ساعات) وقت ضائع غير عادي، وتكلفته = 4 × 50 = 200 جنيه تُرحل لقائمة الدخل كخسارة.'
+      },
+      {
+        id: 16,
+        type: 'mcq',
+        chapter: 'الفصل السادس: المحاسبة عن عنصر الأجور والعمل',
+        question: 'وفقاً لطريقة "هالسي" (Halsey) في حساب الأجور التشجيعية (بنسبة مكافأة 50%)، إذا كان الوقت المعياري لإنتاج الطلبية 10 ساعات، وأنجزها العامل في 8 ساعات، وكان معدل أجر الساعة 30 جنيه، فإن إجمالي أجر العامل يساوي:',
+        options: [
+          '240 جنيه',
+          '270 جنيه',
+          '300 جنيه',
+          '264 جنيه'
+        ],
+        correctIndex: 1,
+        explanation: 'معادلة هالسي: إجمالي الأجر = (الوقت الفعلي × معدل الأجر) + 50% × (الوقت المتوفر × معدل الأجر). الوقت المتوفر = 10 - 8 = 2 ساعة. إذن الأجر = (8 × 30) + 0.5 × (2 × 30) = 240 + 30 = 270 جنيه.'
+      },
+      {
+        id: 17,
+        type: 'mcq',
+        chapter: 'الفصل السادس: المحاسبة عن عنصر الأجور والعمل',
+        question: 'تتميز طريقة "روان" (Rowan) عن طريقة "هالسي" في حساب المكافأة التشجيعية للعامل بأن مكافأة روان تُحسب على أساس:',
+        options: [
+          'نسبة ثابتة 50% من الوقت المتوفر دائماً',
+          'نسبة (الوقت المتوفر ÷ الوقت المعياري) مضروبة في الأجر الأساسي للوقت الفعلي',
+          'مضاعفة أجر الساعة إذا زاد الإنتاج عن المعيار',
+          'نسبة (الوقت الفعلي ÷ الوقت المعياري) مضروبة في الوقت المتوفر'
+        ],
+        correctIndex: 1,
+        explanation: 'في طريقة روان: المكافأة = الأجر الفعلي × (الوقت المتوفر ÷ الوقت المعياري). وتتميز بأنها تحمي صاحب العمل من المبالغة في المكافآت إذا تم تقدير الوقت المعياري بالخطأ.'
+      },
+      {
+        id: 18,
+        type: 'mcq',
+        chapter: 'الفصل السادس: المحاسبة عن عنصر الأجور والعمل',
+        question: 'علاوة الأجر الإضافي التي تُدفع للعمال بسبب رغبة العميل في استعجال تسليم طلبيته الخاصة قبل الموعد المحدد تُحمّل على:',
+        options: [
+          'حساب قائمة الدخل كخسارة',
+          'التكاليف الصناعية غير المباشرة العامة للمصنع',
+          'تكلفة الأمر الإنتاجي (الطلبية) الخاص بهذا العميل مباشرة',
+          'حساب الأجور المباشرة لجميع الطلبيات بالتساوي'
+        ],
+        correctIndex: 2,
+        explanation: 'تريكة مهمة جداً: علاوة الأجر الإضافي إذا كانت بسبب ضغط العمل العام تُعالج كـ ت.ص.غ.م، أما إذا كانت بناءً على طلب عميل محدد لاستعجال طلبيته فتُحمّل مباشرة على تكلفة أمره الإنتاجي!'
+      },
+      {
+        id: 19,
+        type: 'mcq',
+        chapter: 'الفصل السابع: التكاليف الصناعية غير المباشرة (ت.ص.غ.م)',
+        question: 'أي من طرق توزيع تكاليف مراكز الخدمات الإنتاجية على مراكز الإنتاج تأخذ في الحسبان الخدمات المتبادلة بين مراكز الخدمات وبعضها البعض بشكل كامل ودقيق؟',
+        options: [
+          'طريقة التوزيع الإجمالي',
+          'طريقة التوزيع الانفرادي (المباشر)',
+          'طريقة التوزيع التنازلي',
+          'طريقة التوزيع التبادلي (الجبرية / المعادلات الآنية)'
+        ],
+        correctIndex: 3,
+        explanation: 'الترتيب حسب الدقة: الإجمالي (أقلهم دقة) ← الانفرادي (يتجاهل الخدمات بين مراكز الخدمات) ← التنازلي (يعترف بالخدمات في اتجاه واحد فقط) ← التبادلي (أدق طريقة لأنها تعترف بالخدمات المتبادلة في الاتجاهين باستخدام المعادلات الجبرية).'
+      },
+      {
+        id: 20,
+        type: 'mcq',
+        chapter: 'الفصل السابع: التكاليف الصناعية غير المباشرة (ت.ص.غ.م)',
+        question: 'عند تطبيق "طريقة التوزيع التنازلي" لتوزيع تكاليف مراكز الخدمات، فإننا نبدأ بتوزيع تكلفة مركز الخدمة الذي:',
+        options: [
+          'تكون تكلفته الإجمالية هي الأصغر',
+          'يقدم أكبر قدر من الخدمات لباقي مراكز الخدمات الأخرى (أو يخدم أكبر عدد من المراكز)',
+          'يقع في بداية خط الإنتاج',
+          'يحتوي على أقل عدد من العمال'
+        ],
+        correctIndex: 1,
+        explanation: 'في التوزيع التنازلي نرتب مراكز الخدمات تنازلياً حسب درجة خدمتها للمراكز الأخرى (المركز الذي يخدم أكبر عدد من المراكز أو يقدم أعلى نسبة خدمات يُوزّع أولاً، ولا يعود إليه أي نصيب بعد توزيعه).'
+      },
+      {
+        id: 21,
+        type: 'mcq',
+        chapter: 'الفصل السابع: التكاليف الصناعية غير المباشرة (ت.ص.غ.م)',
+        question: 'إذا كان معدل التحميل التقديري للتكاليف الصناعية غير المباشرة في مركز التقطيع هو 15 جنيه/ساعة عمل مباشر، وبلغت ساعات العمل المباشر الفعلية 4,000 ساعة، بينما بلغت التكاليف غير المباشرة الفعلية 63,000 جنيه، فإن فروق التحميل تكون:',
+        options: [
+          '3,000 جنيه تحميل بأقل من اللازم (نقص تحميل)',
+          '3,000 جنيه تحميل بأكثر من اللازم (زيادة تحميل)',
+          '60,000 جنيه تحميل بأقل من اللازم',
+          'لا توجد فروق تحميل'
+        ],
+        correctIndex: 0,
+        explanation: 'التكاليف المحمّلة (التقديرية للنشاط الفعلي) = 4,000 ساعة × 15 جنيه = 60,000 جنيه. وبمقارنتها بالتكاليف الفعلية (63,000 جنيه)، نجد أننا حمّلنا الإنتاج بأقل من الفعلي بمقدار 3,000 جنيه (نقص تحميل).'
+      },
+      {
+        id: 22,
+        type: 'mcq',
+        chapter: 'الفصل الثامن: نظام التكاليف على أساس الأنشطة (ABC)',
+        question: 'الهدف الأساسي من تطبيق نظام "التكاليف على أساس الأنشطة" (ABC) هو التغلب على قصور الأنظمة التقليدية في تخصيص:',
+        options: [
+          'المواد الخام المباشرة',
+          'الأجور المباشرة لعمال الإنتاج',
+          'التكاليف الصناعية غير المباشرة في ظل التطور التكنولوجي وتعدد المنتجات',
+          'الضرائب العقارية على مبنى الإدارة'
+        ],
+        correctIndex: 2,
+        explanation: 'نظام ABC جاء ليحل مشكلة التشوه في تخصيص التكاليف غير المباشرة، حيث يربط التكاليف غير المباشرة بالأنشطة التي تسببت فيها باستخدام "مسببات التكلفة" (Cost Drivers) بدلاً من الاعتماد على أساس حجمي واحد كساعات العمل.'
+      },
+      {
+        id: 23,
+        type: 'mcq',
+        chapter: 'الفصل الثامن: نظام التكاليف على أساس الأنشطة (ABC)',
+        question: 'في نظام (ABC)، أي من مسببات التكلفة التالية يُعد الأنسب لتخصيص تكلفة نشاط "تجهيز وإعداد الآلات" (Machine Setup)؟',
+        options: [
+          'ساعات العمل المباشر',
+          'عدد مرات تجهيز وضبط الآلات (أو عدد الدفعات الإنتاجية)',
+          'المساحة بالمتر المربع',
+          'عدد العمال في المصنع'
+        ],
+        correctIndex: 1,
+        explanation: 'نشاط تجهيز الآلات هو نشاط على مستوى الدفعة (Batch-level)، لذا فإن مسبب تكلفته الحقيقي هو عدد مرات التجهيز أو عدد أوامر التشغيل، وليس ساعات العمل المباشر.'
+      },
+      {
+        id: 24,
+        type: 'mcq',
+        chapter: 'الفصل التاسع: نظام تكاليف الأوامر الإنتاجية',
+        question: 'يُطبّق نظام "تكاليف الأوامر الإنتاجية" (Job Order Costing) في المنشآت التي تتميز بأن إنتاجها:',
+        options: [
+          'نمطي ومتجانس ومستمر بكميات ضخمة للسوق',
+          'غير نمطي ويتم بناءً على مواصفات وطلبات خاصة ومحددة لكل عميل',
+          'يمر بمراحل إنتاجية متتابعة مثل صناعة الأسمنت والغزل والنسيج',
+          'لا يحتوي على أي تكاليف غير مباشرة'
+        ],
+        correctIndex: 1,
+        explanation: 'الأوامر الإنتاجية تُستخدم في الصناعات ذات المواصفات الخاصة لكل عميل (مثل المقاولات، المطابع، الأثاث الخاص، ورش الصيانة)، حيث تُفتح بطاقة تكلفة مستقلة لكل أمر إنتاجي.'
+      },
+      {
+        id: 25,
+        type: 'mcq',
+        chapter: 'الفصل التاسع: نظام تكاليف الأوامر الإنتاجية',
+        question: 'في نظام الأوامر الإنتاجية، يظهر رصيد حساب "مراقبة الإنتاج تحت التشغيل" في نهاية الفترة المحاسبية مساوياً لـ:',
+        options: [
+          'إجمالي تكلفة الأوامر التامة والمباعة خلال الفترة',
+          'مجموع أرصدة بطاقات تكلفة الأوامر التي لم تكتمل بعد في نهاية الفترة',
+          'إجمالي التكاليف الصناعية غير المباشرة الفعلية',
+          'تكلفة المواد الخام المتبقية في المخازن'
+        ],
+        correctIndex: 1,
+        explanation: 'حساب مراقبة الإنتاج تحت التشغيل هو حساب إجمالي (رقابي) يُطابق في نهاية الفترة مجموع التكاليف المسجلة في بطاقات الأوامر التي ما زالت تحت التشغيل ولم تكتمل.'
+      },
+      {
+        id: 26,
+        type: 'mcq',
+        chapter: 'الفصل العاشر: نظام تكاليف المراحل الإنتاجية',
+        question: 'في نظام المراحل الإنتاجية، إذا كان هناك 2,000 وحدة تحت التشغيل آخر الفترة بمستوى إتمام 60%، فإن "الإنتاج المتجانس (المعادل)" لهذه الوحدات بالنسبة لتكاليف التشكيل يساوي:',
+        options: [
+          '2,000 وحدة متجانسة',
+          '1,200 وحدة متجانسة',
+          '800 وحدة متجانسة',
+          '3,333 وحدة متجانسة'
+        ],
+        correctIndex: 1,
+        explanation: 'الإنتاج المتجانس = عدد الوحدات الفعلية × نسبة الإتمام = 2,000 × 60% = 1,200 وحدة تامة مكافئة (متجانسة).'
+      },
+      {
+        id: 27,
+        type: 'mcq',
+        chapter: 'الفصل العاشر: نظام تكاليف المراحل الإنتاجية',
+        question: 'في إحدى المراحل الإنتاجية، تُضاف المواد الخام بالكامل في بداية المرحلة، وبلغت الوحدات التامة المنقولة 5,000 وحدة، والوحدات تحت التشغيل آخر الفترة 1,000 وحدة بمستوى إتمام 40%. فإن الإنتاج المتجانس لعنصر "المواد" يساوي:',
+        options: [
+          '5,400 وحدة',
+          '6,000 وحدة',
+          '5,000 وحدة',
+          '4,400 وحدة'
+        ],
+        correctIndex: 1,
+        explanation: 'تريكة المراحل الكلاسيكية: طالما المواد تُضاف في "بداية المرحلة"، فإن الوحدات تحت التشغيل آخر الفترة أخذت 100% من نصيبها من المواد بمجرد دخولها المرحلة! إذن الإنتاج المتجانس للمواد = (5,000 × 100%) + (1,000 × 100%) = 6,000 وحدة. أما نسبة الـ 40% فتُطبق على تكاليف التشكيل فقط!'
+      },
+      {
+        id: 28,
+        type: 'mcq',
+        chapter: 'الفصل العاشر: نظام تكاليف المراحل الإنتاجية',
+        question: 'الفرق الرئيسي بين طريقة "المتوسط المرجح" وطريقة "الأول في الأول (FIFO)" في نظام المراحل الإنتاجية يظهر فقط في حالة وجود:',
+        options: [
+          'وحدات تامة ومحوّلة للمرحلة التالية',
+          'وحدات تحت التشغيل أول الفترة (مخزون أول المدة)',
+          'وحدات تحت التشغيل آخر الفترة',
+          'تكاليف تشكيل غير مباشرة'
+        ],
+        correctIndex: 1,
+        explanation: 'تريكة امتحان في الصميم: إذا لم يكن هناك مخزون إنتاج تحت التشغيل أول الفترة، فإن نتائج طريقة المتوسط المرجح تتطابق تماماً (100%) مع نتائج طريقة الأول في الأول (FIFO)!'
+      },
+      {
+        id: 29,
+        type: 'mcq',
+        chapter: 'مراجعة شاملة: تحليل التعادل ونسب التكاليف',
+        question: 'إذا كان سعر بيع الوحدة 50 جنيه، والتكلفة المتغيرة للوحدة 30 جنيه، وإجمالي التكاليف الثابتة 100,000 جنيه، فإن كمية مبيعات التعادل تساوي:',
+        options: [
+          '2,000 وحدة',
+          '5,000 وحدة',
+          '3,333 وحدة',
+          '1,250 وحدة'
+        ],
+        correctIndex: 1,
+        explanation: 'هامش المساهمة للوحدة = سعر البيع - التكلفة المتغيرة = 50 - 30 = 20 جنيه. كمية التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة = 100,000 ÷ 20 = 5,000 وحدة.'
+      },
+      {
+        id: 30,
+        type: 'mcq',
+        chapter: 'مراجعة شاملة: المحاسبة المالية ومحاسبة التكاليف',
+        question: 'تتميز محاسبة التكاليف عن المحاسبة المالية في أن محاسبة التكاليف:',
+        options: [
+          'تهتم بخدمة الأطراف الخارجية فقط وتُعد قوائمها سنوياً',
+          'تخدم الإدارة الداخلية ببيانات تفصيلية وتحليلية لكل منتج ومركز تكلفة وبشكل دوري سريع',
+          'تلتزم بالمعايير القانونية الشكلية فقط دون الاهتمام بالكفاءة الاقتصادية',
+          'تسجل العمليات المالية الإجمالية على مستوى المنشأة ككل فقط'
+        ],
+        correctIndex: 1,
+        explanation: 'المحاسبة المالية تخدم الأطراف الخارجية وتنظر للمنشأة كوحدة واحدة سنوياً، بينما محاسبة التكاليف تخدم الإدارة الداخلية وتحلل التكلفة على مستوى كل منتج وأمر ومركز تكلفة لمساعدة الإدارة في التخطيط والرقابة واتخاذ القرارات.'
+      },
+
+      // ==================== PART 2: 20 TRUE/FALSE QUESTIONS ====================
+      {
+        id: 31,
+        type: 'tf',
+        chapter: 'الفصل الأول: مفاهيم ومصطلحات التكاليف',
+        question: 'تُعتبر تكلفة المخزون السلعي من الإنتاج التام المتبقي في المخازن في نهاية السنة المالية "تكلفة مستنفدة" تُدرج ضمن مصروفات قائمة الدخل.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'العبارة خاطئة: المخزون المتبقي في نهاية الفترة لم يُبع بعد وما زال يحمل منفعة اقتصادية مستقبلية للمنشأة، لذا فهو "تكلفة غير مستنفدة" (أصل) يظهر في قائمة المركز المالي (الميزانية)، ولا يتحول إلى تكلفة مستنفدة إلا عند بيعه.'
+      },
+      {
+        id: 32,
+        type: 'tf',
+        chapter: 'الفصل الثاني: تبويب وتصنيف التكاليف',
+        question: 'تشترك التكلفة الأولية وتكلفة التحويل (التشكيل) في عنصر واحد مشترك بينهما وهو "الأجور المباشرة".',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة 100%: التكلفة الأولية = مواد مباشرة + أجور مباشرة، وتكلفة التحويل = أجور مباشرة + ت.ص.غ.م. إذن العنصر المشترك في المعادلتين هو الأجور المباشرة.'
+      },
+      {
+        id: 33,
+        type: 'tf',
+        chapter: 'الفصل الثاني: تبويب وتصنيف التكاليف',
+        question: 'تُعد تكلفة المواد غير المباشرة والأجور غير المباشرة جزءاً من التكلفة الأولية للمنتج.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'العبارة خاطئة: التكلفة الأولية تضم العناصر المباشرة فقط (مواد مباشرة + أجور مباشرة)، أما المواد غير المباشرة والأجور غير المباشرة فتُصنف ضمن التكاليف الصناعية غير المباشرة (ت.ص.غ.م) وهي جزء من تكلفة التحويل.'
+      },
+      {
+        id: 34,
+        type: 'tf',
+        chapter: 'الفصل الثالث: سلوك التكاليف',
+        question: 'داخل المدى الملائم للنشاط، يتناسب إجمالي التكاليف المتغيرة طردياً مع حجم الإنتاج، بينما يظل نصيب الوحدة الواحدة من التكلفة المتغيرة ثابتاً.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة تماماً: هذا هو التعريف النموذجي للتكلفة المتغيرة داخل المدى الملائم (إجمالي متغير طردياً، ونصيب الوحدة ثابت).'
+      },
+      {
+        id: 35,
+        type: 'tf',
+        chapter: 'الفصل الثالث: سلوك التكاليف',
+        question: 'تُعتبر تكلفة إيجار المصنع السنوي تكلفة متغيرة للوحدة لأنها تزيد بزيادة عدد الوحدات المنتجة.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'العبارة خاطئة: إيجار المصنع تكلفة ثابتة في الإجمالي، أما نصيب الوحدة الواحدة منها فينخفض (يتناقص) كلما زاد عدد الوحدات المنتجة.'
+      },
+      {
+        id: 36,
+        type: 'tf',
+        chapter: 'الفصل الرابع: نظريات تحميل التكاليف',
+        question: 'وفقاً لنظرية التكاليف المتغيرة (الحدية)، يتم تقييم مخزون الإنتاج التام آخر المدة بالتكلفة الصناعية المتغيرة فقط.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة: في النظرية المتغيرة، تكلفة الوحدة المنتجة تقتصر على العناصر الصناعية المتغيرة فقط (مواد مباشرة + أجور مباشرة + ت.ص.غ.م متغيرة)، وبالتالي يُقيّم بها كل من المبيعات ومخزون آخر المدة.'
+      },
+      {
+        id: 37,
+        type: 'tf',
+        chapter: 'الفصل الرابع: نظريات تحميل التكاليف',
+        question: 'تُعالج التكاليف التسويقية والإدارية الثابتة كـ "تكاليف فترة" تُقفل بالكامل في قائمة الدخل في جميع نظريات تحميل التكاليف (الإجمالية والمتغيرة والمستغلة).',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة (تريكة مهمة): التكاليف الإدارية والتسويقية (سواء ثابتة أو متغيرة) لا تدخل أبداً في تقييم المخزون السلعي في أي نظرية، بل تُرحل لقائمة الدخل في نفس الفترة؛ والخلاف بين النظريات ينحصر في التكاليف "الصناعية" غير المباشرة الثابتة.'
+      },
+      {
+        id: 38,
+        type: 'tf',
+        chapter: 'الفصل الخامس: المحاسبة عن عنصر المواد',
+        question: 'يُعالج التلف والفاقد الطبيعي (المسموح به) في المخازن كخسارة تُرحل مباشرة إلى قائمة الدخل.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'العبارة خاطئة: التلف أو الفاقد الطبيعي (المسموح به) هو تكلفة حتمية مرتبطة بطبيعة الصنف لذا يُحمّل على التكاليف الصناعية غير المباشرة (ت.ص.غ.م)، أما التلف "غير الطبيعي" (غير المسموح به) فهو الذي يُرحل لقائمة الدخل كخسارة.'
+      },
+      {
+        id: 39,
+        type: 'tf',
+        chapter: 'الفصل الخامس: المحاسبة عن عنصر المواد',
+        question: 'تؤدي طريقة "المتوسط المرجح" في تسعير المنصرف من المخازن إلى تخفيف حدة التقلبات السعرية مقارنة بطريقتي FIFO و LIFO.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة: لأن طريقة المتوسط المرجح تدمج تكلفة الكميات القديمة والجديدة معاً وتستخرج سعراً متوسطاً واحداً، مما يوازن بين التضخم والانكماش.'
+      },
+      {
+        id: 40,
+        type: 'tf',
+        chapter: 'الفصل السادس: المحاسبة عن عنصر الأجور',
+        question: 'يُعتبر الوقت الذي يقضيه العامل في الانتقال من بوابة المصنع إلى مكان عمله أو في الصيانة الدورية للآلات وقتاً ضائعاً عادياً يُحمّل على التكاليف الصناعية غير المباشرة.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة: هذه أوقات ضائعة حتمية لا يمكن تجنبها في ظروف التشغيل العادية، فتُعد وقتاً ضائعاً عادياً يُدرج ضمن ت.ص.غ.م.'
+      },
+      {
+        id: 41,
+        type: 'tf',
+        chapter: 'الفصل السادس: المحاسبة عن عنصر الأجور',
+        question: 'في ظل نظام الأجر بالقطعة المتدرج لـ "تايلور"، يُمنح العامل الذي يقل إنتاجه عن المستوى المعياري أجراً مرتفعاً لتشجيعه على التحسن.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'العبارة خاطئة: نظام تايلور صارم جداً؛ يضع فئتين للأجر بالقطعة: فئة مرتفعة لمن يصل أو يتجاوز الإنتاج المعياري، وفئة منخفضة (بمثابة عقوبة) لمن يقل إنتاجه عن المعيار.'
+      },
+      {
+        id: 42,
+        type: 'tf',
+        chapter: 'الفصل السابع: التكاليف الصناعية غير المباشرة',
+        question: 'يتم توزيع تكلفة مركز "شؤون العاملين" أو "الإدارة الطبية" على مراكز الإنتاج والخدمات الأخرى عادةً على أساس "المساحة بالمتر المربع".',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'العبارة خاطئة: شؤون العاملين والإدارة الطبية تخدم الأفراد، لذا فإن أساس التوزيع المناسب لها هو "عدد العاملين" في كل مركز، أما المساحة بالمتر المربع فتُستخدم لتوزيع الإيجار والتأمين على المباني والإنارة.'
+      },
+      {
+        id: 43,
+        type: 'tf',
+        chapter: 'الفصل السابع: التكاليف الصناعية غير المباشرة',
+        question: 'في طريقة التوزيع الانفرادي (المباشر)، يتم تجاهل الخدمات المتبادلة بين مراكز الخدمات الإنتاجية وبعضها البعض وتُوزع تكاليفها مباشرة على مراكز الإنتاج فقط.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة: سميت "انفرادي أو مباشر" لأن كل مركز خدمة يُوزع مباشرة على مراكز الإنتاج المستفيدة فقط دون إعطاء أي نصيب لمراكز الخدمات الأخرى.'
+      },
+      {
+        id: 44,
+        type: 'tf',
+        chapter: 'الفصل السابع: التكاليف الصناعية غير المباشرة',
+        question: 'تُستخدم معدلات التحميل التقديرية للتكاليف الصناعية غير المباشرة لأن التكاليف الفعلية لا تُعرف بدقة إلا في نهاية الفترة المحاسبية بينما تحتاج الإدارة لتسعير المنتجات فوراً.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة: كثير من عناصر ت.ص.غ.م (مثل فواتير الكهرباء والصيانة السنوية) لا تتحدد قيمتها الفعلية إلا في نهاية الفترة، لذا نلجأ لمعدل التحميل التقديري لتحديد تكلفة الوحدات والطلبيات أولاً بأول.'
+      },
+      {
+        id: 45,
+        type: 'tf',
+        chapter: 'الفصل الثامن: نظام التكاليف على أساس الأنشطة (ABC)',
+        question: 'يؤدي تطبيق نظام (ABC) غالباً إلى خفض التكلفة المحسوبة للمنتجات ذات الحجم الكبير والنمطية، وزيادة التكلفة المحسوبة للمنتجات المعقدة ذات الدفعات الصغيرة.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة (تريكة ذهبية): الأنظمة التقليدية كانت تظلم المنتجات كبيرة الحجم وتُحمّلها بتكاليف إضافية، وتُدعم المنتجات المعقدة صغيرة الدفعات؛ وجاء نظام ABC ليُصحح هذا التشوه ويعطي كل منتج تكلفته الحقيقية.'
+      },
+      {
+        id: 46,
+        type: 'tf',
+        chapter: 'الفصل التاسع: نظام تكاليف الأوامر الإنتاجية',
+        question: 'في نظام الأوامر الإنتاجية، تُقفل تكلفة الأوامر التي اكتمل تصنيعها وتم تسليمها للعملاء في حساب "مراقبة المخازن" كأصل متداول.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 1,
+        explanation: 'العبارة خاطئة: طالما تم تسليمها للعملاء (أي بيعت)، فإنها تُقفل في حساب "تكلفة المبيعات" (قائمة الدخل)، أما الأوامر التامة التي لم تُسلم بعد فتُرحل لحساب "مراقبة الإنتاج التام".'
+      },
+      {
+        id: 47,
+        type: 'tf',
+        chapter: 'الفصل العاشر: نظام تكاليف المراحل الإنتاجية',
+        question: 'في نظام المراحل الإنتاجية، لا يلزم أن يكون مستوى إتمام الوحدات تحت التشغيل آخر الفترة متساوياً لعنصر المواد وعناصر التشكيل.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة: لأن المواد قد تُضاف في بداية المرحلة (فتكون 100%) أو في نهايتها (فتكون 0%)، بينما عناصر التشكيل (الأجور و ت.ص.غ.م) تُضاف تدريجياً بانتظام حسب مستوى الإتمام الفعلي (مثلاً 60%).'
+      },
+      {
+        id: 48,
+        type: 'tf',
+        chapter: 'الفصل العاشر: نظام تكاليف المراحل الإنتاجية',
+        question: 'إذا كانت المواد الخام تُضاف في "نهاية المرحلة الإنتاجية"، فإن الوحدات تحت التشغيل آخر الفترة عند مستوى إتمام 80% يكون نصيبها من المواد صفر%.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة 100%: طالما المواد تُضاف في نهاية المرحلة (عند 100%)، فإن أي وحدة لم تصل إلى 100% (حتى لو كانت 99%) لم تحصل بعد على أي جزء من تلك المواد (0%).'
+      },
+      {
+        id: 49,
+        type: 'tf',
+        chapter: 'مراجعة شاملة: القرارات الإدارية والتكاليف الملائمة',
+        question: 'لكي تكون التكلفة "ملائمة" لاتخاذ القرار الإداري، يجب أن تتصف بشرطين معاً: أن تكون تكلفة مستقبلية، وأن تختلف من بديل لآخر.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة: التكلفة المستقبلية التي تتساوى في جميع البدائل (غير تفاضلية) تُعد غير ملائمة، والتكلفة التاريخية (الغارقة) غير ملائمة أيضاً.'
+      },
+      {
+        id: 50,
+        type: 'tf',
+        chapter: 'مراجعة شاملة: الرقابة على التكاليف',
+        question: 'تُعتبر التكلفة المعيارية بمثابة أداة للرقابة وتقييم الأداء من خلال مقارنة التكاليف الفعلية بما يجب أن تكون عليه التكلفة في ظل ظروف التشغيل الجيدة.',
+        options: ['صواب (صح)', 'خطأ'],
+        correctIndex: 0,
+        explanation: 'العبارة صحيحة: التكاليف المعيارية تُحدد مقدماً على أسس علمية وهندسية لتكون معياراً لقياس الكفاءة وتحليل الانحرافات (مواد وأجور وتكاليف غير مباشرة).'
+      }
+    ];
+
+    // =========================================================================
+    // 2. MOTIVATIONAL PHRASES FROM AL-AQRAB
+    // =========================================================================
+    const PRAISE_MESSAGES = [
+      { title: 'عاش يا وحش المحاسبة! إجابة في المقص 🎯', sub: 'أخوك العقرب فخور بيك.. كمل بنفس القوة!' },
+      { title: 'الله ينور عليك يا دكتور! دماغك شغالة ألماني 🔥', sub: 'التريكة دي بتوقع نص الدفعة وإنت جبتها من أول مرة!' },
+      { title: 'أستاذ ورئيس قسم! ميزانك موزون بالمللي ⚖️👑', sub: 'سلسلة إجاباتك بتولع.. استمر يا بطل!' },
+      { title: 'ضربة معلم! قفّلت السؤال بامتياز 🦂✨', sub: 'واضح إنك مذاكر المنهج بتركيز عالي!' },
+      { title: 'يا سلام على الفهم المحاسبي العالي! 💎', sub: 'الإجابة صح 100%.. بونص نقاط إضافي في رصيدك!' }
+    ];
+
+    const ROAST_ENCOURAGE_MESSAGES = [
+      { title: 'ولا يهمك يا بطل! تقع هنا أحسن ما تقع في الفاينل 🛡️', sub: 'اقرأ زتونة العقرب تحت عشان التريكة دي تثبت في دماغك للأبد.' },
+      { title: 'تريكة خبيثة شوية.. بس أخوك العقرب كشفهالك خلاص 🦂', sub: 'اتخصم نقطتين بس كسبت معلومة تضمنلك درجة السؤال في الامتحان!' },
+      { title: 'ركز في لفظ السؤال يا دكتور المحاسبة! 🔍', sub: 'بص على التعليل الأكاديمي تحت وشوف الفرق فين.' }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    let currentMode = 'home'; // 'home' | 'summary' | 'mcq' | 'tf' | 'all' | 'review'
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let studentName = '';
+
+    // =========================================================================
+    // 4. HIGH-FPS GOLDEN CONFETTI ENGINE (SELF-CONTAINED)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchGoldenConfetti() {
+      const colors = ['#D4AF37', '#F3E5AB', '#FFD700', '#F8FAFC', '#F59E0B'];
+      const count = 95;
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: window.innerWidth * (0.25 + Math.random() * 0.5),
+          y: window.innerHeight * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 13 - 4,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          gravity: 0.35,
+          opacity: 1
+        });
+      }
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rotation += p.vRot;
+        p.opacity -= 0.012;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter((p) => p.opacity > 0 && p.y < confettiCanvas.height + 30);
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & MODE MANAGEMENT
+    // =========================================================================
+    function updateNavPills(active) {
+      document.querySelectorAll('.mode-pill').forEach((btn) => {
+        btn.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
+        btn.classList.add('text-slate-300');
+      });
+      if (active && document.getElementById(`nav-${active}`)) {
+        const el = document.getElementById(`nav-${active}`);
+        el.classList.remove('text-slate-300');
+        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
+      }
+    }
+
+    function showSection(sectionId) {
+      ['welcome-screen', 'quiz-screen', 'review-screen', 'summary-screen', 'results-screen'].forEach((id) => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(sectionId).classList.remove('hidden');
+    }
+
+    function goHome() {
+      currentMode = 'home';
+      updateNavPills(null);
+      document.getElementById('hud-progress-pill').classList.add('hidden');
+      document.getElementById('hud-progress-pill').classList.remove('flex');
+      document.getElementById('hud-progress-bar-wrap').classList.add('hidden');
+      showSection('welcome-screen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMode(mode) {
+      startExam(mode);
+    }
+
+    function startExam(mode) {
+      const nameInputEl = document.getElementById('student-name-input');
+      const nameInput = nameInputEl ? nameInputEl.value.trim() : '';
+      if (nameInput) {
+        studentName = nameInput;
+      } else if (!studentName) {
+        studentName = 'بطل المحاسبة المتميز';
+      }
+
+      currentMode = mode;
+      updateNavPills(mode);
+
+      if (mode === 'summary') {
+        document.getElementById('hud-progress-pill').classList.add('hidden');
+        document.getElementById('hud-progress-pill').classList.remove('flex');
+        document.getElementById('hud-progress-bar-wrap').classList.add('hidden');
+        showSection('summary-screen');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (mode === 'review') {
+        document.getElementById('hud-progress-pill').classList.add('hidden');
+        document.getElementById('hud-progress-pill').classList.remove('flex');
+        document.getElementById('hud-progress-bar-wrap').classList.add('hidden');
+        renderReviewMode('all');
+        showSection('review-screen');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Filter questions by mode
+      if (mode === 'mcq') {
+        activeQuestions = QUESTIONS_DB.filter((q) => q.type === 'mcq');
+      } else if (mode === 'tf') {
+        activeQuestions = QUESTIONS_DB.filter((q) => q.type === 'tf');
+      } else {
+        activeQuestions = [...QUESTIONS_DB];
+      }
+
+      // Reset exam state
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      userAnswers = {};
+      updateHUD();
+
+      document.getElementById('hud-progress-pill').classList.remove('hidden');
+      document.getElementById('hud-progress-pill').classList.add('flex');
+      document.getElementById('hud-progress-bar-wrap').classList.remove('hidden');
+
+      showSection('quiz-screen');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = score;
+      document.getElementById('hud-streak').textContent = streak;
+
+      const total = activeQuestions.length || 1;
+      const currentNum = Math.min(currentIndex + 1, total);
+      document.getElementById('hud-progress-text').textContent = `${currentNum} / ${total}`;
+
+      const answeredCount = Object.keys(userAnswers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('hud-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      if (!q) return;
+
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-shake', 'animate-card-in');
+      void card.offsetWidth;
+      card.classList.add('animate-card-in');
+
+      document.getElementById('q-chapter-badge').textContent = q.chapter;
+      document.getElementById('q-type-badge').textContent =
+        q.type === 'mcq' ? 'اختيار من متعدد' : 'صح أم خطأ';
+      document.getElementById('q-number-label').textContent =
+        `سؤال رقم ${currentIndex + 1} من ${activeQuestions.length}`;
+      document.getElementById('question-text').textContent = q.question;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      const alreadyAnswered = userAnswers[q.id] !== undefined;
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'w-full text-right p-4 sm:p-5 rounded-2xl border transition-all flex items-center justify-between gap-3 royal-glass-hover bg-slate-950/75 border-amber-500/25 text-pearlWhite font-bold text-sm sm:text-base';
+
+        const prefixLabel = q.type === 'mcq' ? `${letters[idx] || idx + 1} - ` : '';
+        btn.innerHTML = `
+          <span class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-black flex items-center justify-center shrink-0">
+              ${q.type === 'mcq' ? letters[idx] : (idx === 0 ? '✓' : '✕')}
+            </span>
+            <span class="font-tajawal sm:font-cairo">${prefixLabel}${optText}</span>
+          </span>
+          <span class="option-status-icon text-lg shrink-0"></span>
+        `;
+
+        if (alreadyAnswered) {
+          btn.disabled = true;
+          styleOptionAfterAnswer(btn, idx, q.correctIndex, userAnswers[q.id]);
+        } else {
+          btn.addEventListener('click', () => handleAnswer(idx));
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackBanner = document.getElementById('feedback-banner');
+      const explanationBox = document.getElementById('explanation-box');
+      const nextBtn = document.getElementById('next-btn');
+
+      if (alreadyAnswered) {
+        const isCorrect = userAnswers[q.id] === q.correctIndex;
+        showFeedbackAndExplanation(q, isCorrect, false);
+        nextBtn.classList.remove('hidden');
+        nextBtn.classList.add('flex');
+      } else {
+        feedbackBanner.classList.add('hidden');
+        explanationBox.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        nextBtn.classList.remove('flex');
+      }
+
+      document.getElementById('next-btn-label').textContent =
+        currentIndex === activeQuestions.length - 1 ? 'إنهاء الاختبار وعرض الشهادة' : 'السؤال التالي';
+
+      const prevBtn = document.getElementById('prev-btn');
+      prevBtn.disabled = currentIndex === 0;
+
+      updateHUD();
+    }
+
+    function styleOptionAfterAnswer(btn, idx, correctIndex, chosenIndex) {
+      const iconEl = btn.querySelector('.option-status-icon');
+      btn.classList.remove('royal-glass-hover', 'border-amber-500/25', 'bg-slate-950/75');
+
+      if (idx === correctIndex) {
+        btn.classList.add('bg-emerald-950/70', 'border-emerald-400', 'text-emerald-200');
+        if (iconEl) iconEl.textContent = '✅';
+      } else if (idx === chosenIndex) {
+        btn.classList.add('bg-rose-950/70', 'border-rose-500', 'text-rose-200');
+        if (iconEl) iconEl.textContent = '❌';
+      } else {
+        btn.classList.add('bg-slate-950/40', 'border-slate-800', 'text-slate-500', 'opacity-65');
+      }
+    }
+
+    function handleAnswer(selectedIndex) {
+      const q = activeQuestions[currentIndex];
+      if (!q || userAnswers[q.id] !== undefined) return;
+
+      userAnswers[q.id] = selectedIndex;
+      const isCorrect = selectedIndex === q.correctIndex;
+      const card = document.getElementById('question-card');
+      const optionButtons = document.querySelectorAll('#options-container button');
+
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        styleOptionAfterAnswer(btn, idx, q.correctIndex, selectedIndex);
+      });
+
+      if (isCorrect) {
+        streak += 1;
+        const streakBonus = streak > 1 ? 2 : 0;
+        score += 10 + streakBonus;
+        launchGoldenConfetti();
+      } else {
+        streak = 0;
+        score = Math.max(0, score - 2);
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+      }
+
+      updateHUD();
+      showFeedbackAndExplanation(q, isCorrect, true);
+
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.classList.add('flex');
+    }
+
+    function showFeedbackAndExplanation(q, isCorrect, animateScoreChange) {
+      const banner = document.getElementById('feedback-banner');
+      const icon = document.getElementById('feedback-icon');
+      const title = document.getElementById('feedback-title');
+      const sub = document.getElementById('feedback-subtitle');
+
+      banner.classList.remove(
+        'hidden',
+        'bg-emerald-950/60',
+        'border-emerald-400/50',
+        'text-emerald-200',
+        'bg-rose-950/60',
+        'border-rose-500/50',
+        'text-rose-200'
+      );
+
+      if (isCorrect) {
+        const msg = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+        banner.classList.add('bg-emerald-950/60', 'border-emerald-400/50', 'text-emerald-200');
+        icon.textContent = '🏆';
+        title.textContent = animateScoreChange
+          ? `${msg.title} (${streak > 1 ? `+10 +2 بونص 🔥` : '+10 نقاط'})`
+          : msg.title;
+        sub.textContent = msg.sub;
+      } else {
+        const msg = ROAST_ENCOURAGE_MESSAGES[Math.floor(Math.random() * ROAST_ENCOURAGE_MESSAGES.length)];
+        banner.classList.add('bg-rose-950/60', 'border-rose-500/50', 'text-rose-200');
+        icon.textContent = '🦂';
+        title.textContent = animateScoreChange ? `${msg.title} (-2 نقطة)` : msg.title;
+        sub.textContent = msg.sub;
+      }
+
+      document.getElementById('explanation-text').textContent = q.explanation;
+      document.getElementById('explanation-box').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function filterReview(typeFilter) {
+      document.querySelectorAll('.rev-filter').forEach((btn) => {
+        btn.classList.remove('bg-amber-400', 'text-slate-950');
+        btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-amber-500/25');
+      });
+      const activeBtn = document.getElementById(`rev-filter-${typeFilter}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-amber-500/25');
+        activeBtn.classList.add('bg-amber-400', 'text-slate-950');
+      }
+      renderReviewMode(typeFilter);
+    }
+
+    function renderReviewMode(typeFilter) {
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      const filtered = QUESTIONS_DB.filter((q) => typeFilter === 'all' || q.type === typeFilter);
+      filtered.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = 'royal-glass rounded-2xl p-5 sm:p-6 border border-amber-500/25';
+
+        const correctOptionText = q.options[q.correctIndex];
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-amber-300">${q.chapter}</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 font-bold">
+              سؤال #${q.id} — ${q.type === 'mcq' ? 'اختيار من متعدد' : 'صح أم خطأ'}
+            </span>
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-pearlWhite mb-3 leading-relaxed">${q.question}</h3>
+          <div class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-bold mb-3">
+            ✓ الإجابة الصحيحة: ${correctOptionText}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 font-tajawal bg-slate-950/85 p-4 rounded-xl border border-amber-500/20 leading-relaxed">
+            <span class="text-amber-300 font-bold">🦂 زتونة العقرب: </span>${q.explanation}
+          </p>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function retakeCurrentMode() {
+      if (currentMode === 'home' || currentMode === 'review') {
+        startExam('all');
+      } else {
+        startExam(currentMode);
+      }
+    }
+
+    // =========================================================================
+    // 7.5 PRE-EXAM SUMMARY FILTERING & TABS
+    // =========================================================================
+    let activeSummaryTab = 'all';
+
+    function selectSummaryTab(tabId) {
+      activeSummaryTab = tabId;
+      document.querySelectorAll('.sum-tab').forEach((btn) => {
+        btn.classList.remove('bg-amber-400', 'text-slate-950', 'font-extrabold');
+        btn.classList.add('bg-slate-900/90', 'text-slate-300', 'border', 'border-amber-500/25', 'font-bold');
+      });
+      const activeBtn = document.getElementById(`sum-tab-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-900/90', 'text-slate-300', 'border', 'border-amber-500/25', 'font-bold');
+        activeBtn.classList.add('bg-amber-400', 'text-slate-950', 'font-extrabold');
+      }
+      filterSummaryContent();
+    }
+
+    function filterSummaryContent() {
+      const query = (document.getElementById('summary-search-input').value || '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.summary-card');
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const sec = card.getAttribute('data-section');
+        const matchesTab = activeSummaryTab === 'all' || sec === activeSummaryTab;
+        const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
+
+        if (matchesTab && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount += 1;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      const noResults = document.getElementById('summary-no-results');
+      if (visibleCount === 0) {
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 8. FINAL RESULTS & LUXURY CERTIFICATE
+    // =========================================================================
+    function showResults() {
+      const total = activeQuestions.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const missedQuestions = [];
+
+      activeQuestions.forEach((q) => {
+        const ans = userAnswers[q.id];
+        if (ans === q.correctIndex) {
+          correctCount += 1;
+        } else {
+          wrongCount += 1;
+          missedQuestions.push({ q, chosenIndex: ans });
+        }
+      });
+
+      const percentage = Math.round((correctCount / total) * 100);
+
+      // Rank Title logic
+      let rankTitle = '';
+      if (percentage >= 90) {
+        rankTitle = 'ملك الميزانيات والتكاليف 👑';
+        launchGoldenConfetti();
+        setTimeout(launchGoldenConfetti, 650);
+      } else if (percentage >= 75) {
+        rankTitle = 'محاسب محترف معتمد 💼';
+        launchGoldenConfetti();
+      } else if (percentage >= 60) {
+        rankTitle = 'مراقب تكاليف صاعد 📊';
+      } else {
+        rankTitle = 'محاسب تحت التمرين (راجع تريكات العقرب وحاول تاني) 💪';
+      }
+
+      // Populate Certificate
+      document.getElementById('cert-student-name').textContent = studentName;
+      document.getElementById('cert-rank-badge').textContent = rankTitle;
+      document.getElementById('cert-percentage').textContent = `${percentage}%`;
+      document.getElementById('cert-score').textContent = score;
+      document.getElementById('cert-correct').textContent = `${correctCount} / ${total}`;
+      document.getElementById('cert-wrong').textContent = wrongCount;
+
+      const today = new Date();
+      document.getElementById('cert-date').textContent = `تاريخ الإصدار: ${today.toLocaleDateString('ar-EG', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })}`;
+
+      // Populate Missed Questions Section
+      const missedSection = document.getElementById('missed-review-section');
+      const missedList = document.getElementById('missed-list');
+      missedList.innerHTML = '';
+
+      if (missedQuestions.length > 0) {
+        missedSection.classList.remove('hidden');
+        missedQuestions.forEach(({ q, chosenIndex }) => {
+          const item = document.createElement('div');
+          item.className = 'royal-glass rounded-2xl p-5 border border-rose-500/30';
+          const userText = chosenIndex !== undefined ? q.options[chosenIndex] : 'لم يتم الإجابة';
+          const rightText = q.options[q.correctIndex];
+
+          item.innerHTML = `
+            <div class="text-xs font-bold text-amber-300 mb-1.5">${q.chapter}</div>
+            <h4 class="font-extrabold text-pearlWhite text-sm sm:text-base mb-3">${q.question}</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm mb-3">
+              <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200">
+                <span class="font-bold">✕ إجابتك:</span> ${userText}
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-200">
+                <span class="font-bold">✓ الإجابة الصحيحة:</span> ${rightText}
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 font-tajawal bg-slate-950/80 p-3.5 rounded-xl border border-amber-500/20 leading-relaxed">
+              <span class="text-amber-300 font-bold">🦂 التعليل الأكاديمي: </span>${q.explanation}
+            </p>
+          `;
+          missedList.appendChild(item);
+        });
+      } else {
+        missedSection.classList.add('hidden');
+      }
+
+      showSection('results-screen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
